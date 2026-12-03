@@ -1,23 +1,25 @@
-ATUALIZAÇÃO DO SITE — CAPA DO LANÇAMENTO: ODONTO
-================================================
+ATUALIZAÇÃO DO SITE — ODONTO: CAPA + PREÇO DE LANÇAMENTO
+========================================================
 
-O QUE MUDOU (só o arquivo index.html)
-- Capa da home: saiu o Inversores Solares e entrou o lançamento da semana,
-  "Especialista em Equipamentos Odontológicos": selo "Lançamento da semana",
-  autoclaves, ultrassom, eletroterapia e alta frequência, 12x de R$ 261,30,
-  botão "Garantir minha vaga" (instructiva.co/4419205171) e "Ver o que você
-  aprende" (página do curso).
-- Barra de categorias em cima da capa: o destaque "NOVO" saiu do Tecnologias
-  Inverter e foi pro "Odonto Médico" (leva direto pra página do curso).
-- Barra fixa de baixo da home: "Lançamento: Equipamentos Odontológicos — 12x
-  de R$ 261,30" + "Garantir vaga" no link do Odonto.
-- Prévia de link da home (WhatsApp/Facebook): a Black acabou, então saiu a
-  imagem da Black e entrou a do curso de Odonto, com título "Lançamento:
-  Especialista em Equipamentos Odontológicos".
+O QUE MUDOU
+- Capa da home: lançamento da semana "Especialista em Equipamentos
+  Odontológicos" (se você ainda não subiu o zip da capa, este já inclui).
+- Preço de lançamento do Odonto em todo o site: 12x de R$ 169,70 ou
+  R$ 1.621,70 à vista.
+  - Home: capa, barra fixa de baixo e cartão "Odonto Médico" das trilhas.
+  - Catálogo (cursos.html): card do curso.
+  - Página do curso: quadro de preço, topo, chamada final e barra fixa.
+- Link de pagamento novo em todos os botões de compra do Odonto:
+  https://pay.hotmart.com/G108230563B?off=083nc397&checkoutMode=10&utm_term=SITE
+  (o link enviado tinha "?utm_term" no lugar de "&utm_term"; foi corrigido pro
+  rastreio "SITE" funcionar. Abre a mesma oferta.)
+- Prévia de link (WhatsApp/Facebook) da home e da página do curso: imagem nova
+  "Lançamento · 12x de R$ 169,70" (assets/img/og/odonto-lancamento.jpg).
 
 COMO SUBIR NO GITHUB (pelo site)
 1. Descompacte este zip.
 2. No repositório (logado como instructivacelso), clique em "Add file" > "Upload files".
-3. Arraste o index.html. Ele substitui o antigo.
-4. Em "Commit changes", escreva "Capa: lancamento Odonto" e confirme.
+3. Arraste TUDO que está dentro da pasta descompactada (pastas assets e cursos
+   e os arquivos index.html e cursos.html). Ele substitui os arquivos antigos.
+4. Em "Commit changes", escreva "Odonto: preco de lancamento" e confirme.
    O Railway atualiza o site sozinho em ~1 minuto.
