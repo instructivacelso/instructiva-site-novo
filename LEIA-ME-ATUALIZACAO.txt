@@ -1,25 +1,28 @@
-ATUALIZAÇÃO DO SITE — VENDEDORA: SAI A DAYANE, ENTRA A LARA
-==========================================================
+ATUALIZAÇÃO DO SITE — CAPA DO LANÇAMENTO: SOFTSTARTER
+=====================================================
 
-O QUE MUDOU (site inteiro: home, catálogo, loja e as 35 páginas de curso)
-- Nome: "Dayane" virou "Lara" em todos os lugares (painel do WhatsApp,
-  "Fale com a Lara", popup, loja, mensagens automáticas do WhatsApp).
-- Fotos novas da Lara (tratadas, sem a borda do print):
-    assets/img/team/lara-retrato.jpg (retrato grande, 1198x1313)
-    assets/img/team/lara.jpg (miniatura redonda, 640x640)
-- WhatsApp de vendas: (44) 92006-6945 -> (44) 99757-1962 (Lara) em todos os
-  botões de vendas/matrícula. Os números do suporte NÃO mudaram.
-- server.js: o WhatsApp padrão do popup também passou pro número da Lara.
-
-IMPORTANTE — PAINEL
-- Se o popup já foi salvo pelo painel (painel.html > Popup), o WhatsApp de lá
-  tem prioridade. Entre no painel e troque o campo "WhatsApp" do popup por
-  5544997571962 e salve.
+O QUE MUDOU
+- Capa da home: sai o Odonto, entra "Especialista em Inversores de Frequência
+  e Softstarter" (selo "Lançamento da semana", etiquetas Inversores,
+  Softstarter, IGBTs e SCRs, Modulação PWM, 12x de R$ 177,58).
+  Botão "Garantir minha vaga" -> instructiva.co/2151741 (checkout conferido:
+  12x R$ 177,58 ou R$ 1.697,00) e "Ver o que você aprende" -> página do curso.
+- Barra de categorias: o "NOVO" saiu do Odonto e foi pro "Softstarter"
+  (leva direto pra página do curso). Odonto Médico continua na barra.
+- Barra fixa de baixo da home: "Lançamento: Inversores de Frequência e
+  Softstarter — 12x de R$ 177,58".
+- Prévia de link da home (WhatsApp/Facebook): imagem nova
+  (assets/img/og/softstarter-lancamento.jpg).
+- css/theme.css: título da capa um pouco menor quando o nome do curso é longo.
+- O curso de Odonto continua com o preço de lançamento (12x R$ 169,70) na
+  página dele e no catálogo.
+- server.js vai de novo: no último envio ele não subiu, e o WhatsApp padrão do
+  popup ainda estava o antigo (agora é o da Lara).
 
 COMO SUBIR NO GITHUB (pelo site)
 1. Descompacte este zip.
 2. No repositório (logado como instructivacelso), clique em "Add file" > "Upload files".
-3. Arraste TUDO que está dentro da pasta descompactada (pastas assets, css,
-   cursos e js e os arquivos .html e server.js). Ele substitui os antigos.
-4. Em "Commit changes", escreva "Vendedora: Lara" e confirme.
+3. Arraste TUDO que está dentro da pasta descompactada (pastas assets e css e
+   os arquivos index.html e server.js). Ele substitui os antigos.
+4. Em "Commit changes", escreva "Capa: lancamento Softstarter" e confirme.
    O Railway atualiza o site sozinho em ~1 minuto.

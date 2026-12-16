@@ -190,6 +190,7 @@ header .btn-outline-dark:hover{ border-color:rgba(255,255,255,.45); background:r
 .hero-launch-copy{ max-width:min(600px, calc(52vw - 32px)); }
 .hero-launch-copy h1{ font-family:'Manrope',sans-serif; font-weight:800; color:#fff; font-size:clamp(40px,4.4vw,60px); line-height:1.02; letter-spacing:-.04em; margin:0 0 20px; }
 .hero-launch-copy h1 em{ font-style:normal; color:var(--orange); }
+.hero-launch-copy h1.h1-longo{ font-size:clamp(34px,3.7vw,52px); }
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .hero-launch-copy h1 em{ background:var(--grad-text); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 }
