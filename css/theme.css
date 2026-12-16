@@ -847,7 +847,7 @@ footer{ position:relative; overflow:hidden; background:var(--dark-0); border-top
 .bg-black .guarantee-banner p{ color:var(--on-dark-2); }
 
 /* ----------------------------------------------------------------- 20
-   DAYANE EM DESTAQUE + SELO RECLAME AQUI
+   LARA EM DESTAQUE + SELO RECLAME AQUI
    ----------------------------------------------------------------- */
 /* janela de atendimento → passo "Quero adquirir" */
 .wa2-hero{ position:relative; height:280px; margin-bottom:14px; border-radius:22px; overflow:hidden; background:#1A120C; box-shadow:0 24px 50px -30px rgba(0,0,0,.6); }
@@ -861,7 +861,7 @@ footer{ position:relative; overflow:hidden; background:var(--dark-0); border-top
 .is-online .wa2-online i{ background:#22C55E; animation:pulseGreen 1.8s infinite; }
 @media (max-width:560px){ .wa2-hero{ height:230px; } }
 
-/* perguntas frequentes → cartão da Dayane */
+/* perguntas frequentes → cartão da Lara */
 .consult-card{ margin-top:6px; max-width:420px; border-radius:24px; overflow:hidden; background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow-lg); }
 .cc-photo{ position:relative; height:260px; background:#1A120C; }
 .cc-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; transition:transform 1s var(--ease); }

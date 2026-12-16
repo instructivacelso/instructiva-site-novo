@@ -1,8 +1,8 @@
 /* Atendimento pelo WhatsApp: botão flutuante + janela "Como podemos te ajudar?".
    Fluxo: a pessoa escolhe o motivo.
-   - Quero adquirir um treinamento → vai direto pra Dayane (comercial).
+   - Quero adquirir um treinamento → vai direto pra Lara (comercial).
    - Problema de acesso → escolhe uma das atendentes do suporte.
-   Nas páginas de curso, a mensagem pra Dayane já vai com o nome do curso. */
+   Nas páginas de curso, a mensagem pra Lara já vai com o nome do curso. */
 (function () {
   var overlay = document.getElementById('waPopupOverlay');
   var toggle = document.getElementById('waToggle');
@@ -59,14 +59,14 @@
     if (e.key === 'Escape' && overlay.classList.contains('show')) close();
   });
 
-  // ---------------------------------------------------------------- comercial (Dayane)
+  // ---------------------------------------------------------------- comercial (Lara)
   var courseEl = document.querySelector('.course-infobar h2, .course-hero h1');
   var course = courseEl ? courseEl.textContent.trim() : '';
   var buy = overlay.querySelector('[data-cta="compra"]');
   if (buy) {
     buy.href = wa(buy.getAttribute('data-phone'), course
-      ? 'Olá, Dayane! Vim pelo site da Escola Instructiva e tenho interesse no curso "' + course + '". Pode me ajudar com a matrícula?'
-      : 'Olá, Dayane! Vim pelo site da Escola Instructiva e quero adquirir um treinamento. Pode me ajudar a escolher e finalizar minha matrícula?');
+      ? 'Olá, Lara! Vim pelo site da Escola Instructiva e tenho interesse no curso "' + course + '". Pode me ajudar com a matrícula?'
+      : 'Olá, Lara! Vim pelo site da Escola Instructiva e quero adquirir um treinamento. Pode me ajudar a escolher e finalizar minha matrícula?');
     buy.addEventListener('click', function () { setTimeout(close, 300); });
   }
 

@@ -56,7 +56,7 @@
     badge: 'Black Friday Instructiva · Lista VIP',
     title: 'Receba as ofertas da Black Friday antes de todo mundo.',
     highlight: 'Black Friday',
-    sub: 'Deixe seu WhatsApp e a Dayane te manda as ofertas em primeira mão, com o curso certo pro seu nível.',
+    sub: 'Deixe seu WhatsApp e a Lara te manda as ofertas em primeira mão, com o curso certo pro seu nível.',
     ctaText: 'Quero entrar na lista VIP',
     b1: 'Oi! A Black Friday da Instructiva tá no ar 🖤',
     b2: 'Me deixa seu WhatsApp que eu te mando as ofertas primeiro.'
@@ -81,11 +81,11 @@
       '<div class="exit-popup ep2" role="dialog" aria-modal="true" aria-labelledby="exitPopupTitle">' +
         '<button class="exit-popup-close" id="exitPopupClose" aria-label="Fechar">&times;</button>' +
         '<aside class="ep2-side" aria-hidden="true">' +
-          '<img class="ep2-photo" src="' + asset('assets/img/team/dayane-retrato.jpg') + '" alt="" width="1198" height="1313">' +
+          '<img class="ep2-photo" src="' + asset('assets/img/team/lara-retrato.jpg') + '" alt="" width="1198" height="1313">' +
           '<div class="ep2-side-content">' +
             '<div class="ep2-agent">' +
               '<span class="ep2-status"><i></i>' + (online ? 'Online agora' : 'Matrículas e cursos') + '</span>' +
-              '<strong>Dayane</strong>' +
+              '<strong>Lara</strong>' +
             '</div>' +
             '<div class="ep2-chat">' +
               '<div class="ep2-typing"><span></span><span></span><span></span></div>' +
@@ -227,7 +227,7 @@
           var msg = emBlackFriday()
             ? 'Olá! Me chamo ' + name + ' e vim pelo site da Escola Instructiva. Quero entrar na lista VIP da Black Friday.'
             : 'Olá! Me chamo ' + name + ' e vim pelo site da Escola Instructiva. Queria uma ajuda pra escolher o curso certo pra mim.';
-          var waNum = (POPUP_CFG && POPUP_CFG.whatsapp) || '5544920066945';
+          var waNum = (POPUP_CFG && POPUP_CFG.whatsapp) || '5544997571962';
           waBtn.href = 'https://wa.me/' + String(waNum).replace(/\D+/g, '') + '?text=' + encodeURIComponent(msg);
           formBody.classList.add('hide');
           successState.classList.add('show');

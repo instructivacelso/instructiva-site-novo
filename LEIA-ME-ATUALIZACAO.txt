@@ -1,25 +1,25 @@
-ATUALIZAÇÃO DO SITE — ODONTO: CAPA + PREÇO DE LANÇAMENTO
-========================================================
+ATUALIZAÇÃO DO SITE — VENDEDORA: SAI A DAYANE, ENTRA A LARA
+==========================================================
 
-O QUE MUDOU
-- Capa da home: lançamento da semana "Especialista em Equipamentos
-  Odontológicos" (se você ainda não subiu o zip da capa, este já inclui).
-- Preço de lançamento do Odonto em todo o site: 12x de R$ 169,70 ou
-  R$ 1.621,70 à vista.
-  - Home: capa, barra fixa de baixo e cartão "Odonto Médico" das trilhas.
-  - Catálogo (cursos.html): card do curso.
-  - Página do curso: quadro de preço, topo, chamada final e barra fixa.
-- Link de pagamento novo em todos os botões de compra do Odonto:
-  https://pay.hotmart.com/G108230563B?off=083nc397&checkoutMode=10&utm_term=SITE
-  (o link enviado tinha "?utm_term" no lugar de "&utm_term"; foi corrigido pro
-  rastreio "SITE" funcionar. Abre a mesma oferta.)
-- Prévia de link (WhatsApp/Facebook) da home e da página do curso: imagem nova
-  "Lançamento · 12x de R$ 169,70" (assets/img/og/odonto-lancamento.jpg).
+O QUE MUDOU (site inteiro: home, catálogo, loja e as 35 páginas de curso)
+- Nome: "Dayane" virou "Lara" em todos os lugares (painel do WhatsApp,
+  "Fale com a Lara", popup, loja, mensagens automáticas do WhatsApp).
+- Fotos novas da Lara (tratadas, sem a borda do print):
+    assets/img/team/lara-retrato.jpg (retrato grande, 1198x1313)
+    assets/img/team/lara.jpg (miniatura redonda, 640x640)
+- WhatsApp de vendas: (44) 92006-6945 -> (44) 99757-1962 (Lara) em todos os
+  botões de vendas/matrícula. Os números do suporte NÃO mudaram.
+- server.js: o WhatsApp padrão do popup também passou pro número da Lara.
+
+IMPORTANTE — PAINEL
+- Se o popup já foi salvo pelo painel (painel.html > Popup), o WhatsApp de lá
+  tem prioridade. Entre no painel e troque o campo "WhatsApp" do popup por
+  5544997571962 e salve.
 
 COMO SUBIR NO GITHUB (pelo site)
 1. Descompacte este zip.
 2. No repositório (logado como instructivacelso), clique em "Add file" > "Upload files".
-3. Arraste TUDO que está dentro da pasta descompactada (pastas assets e cursos
-   e os arquivos index.html e cursos.html). Ele substitui os arquivos antigos.
-4. Em "Commit changes", escreva "Odonto: preco de lancamento" e confirme.
+3. Arraste TUDO que está dentro da pasta descompactada (pastas assets, css,
+   cursos e js e os arquivos .html e server.js). Ele substitui os antigos.
+4. Em "Commit changes", escreva "Vendedora: Lara" e confirme.
    O Railway atualiza o site sozinho em ~1 minuto.

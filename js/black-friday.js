@@ -12,7 +12,7 @@ var INSTRUCTIVA_BF = {
   ativo: true,
   fim: '2026-11-30T23:59:59-03:00',
   faixa: ['Black Friday Instructiva', 'Ofertas nos cursos da Instructiva', 'Só enquanto o cronômetro estiver rodando', 'Parcele em até 12x'],
-  whatsapp: '5544920066945',
+  whatsapp: '5544997571962',
 
   /* ---------------------------------------------------------------------
      PREÇOS DA BLACK
@@ -74,7 +74,7 @@ var INSTRUCTIVA_BF = {
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
   BF.linkVip = 'https://wa.me/' + BF.whatsapp + '?text=' +
-    encodeURIComponent('Olá, Dayane! Vim pelo site e quero entrar na lista VIP da Black Friday da Instructiva.');
+    encodeURIComponent('Olá, Lara! Vim pelo site e quero entrar na lista VIP da Black Friday da Instructiva.');
 
   // ------------------------------------------------------------------ preços da Black
   // devolve a oferta de um curso/produto, ou null se ele está com o preço normal
