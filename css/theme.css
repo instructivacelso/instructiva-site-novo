@@ -1598,17 +1598,14 @@ html:not(.oferta) .oferta-only, html.oferta .oferta-hide{ display:none !importan
 .combo-por{ margin-top:min(2svh, 16px); font-size:clamp(19px, min(2vw, 3.4svh), 28px); line-height:1.2; letter-spacing:-.01em; color:#FFC79C; }
 .combo-price{ position:relative; display:inline-flex; align-items:flex-start; margin:-.02em 0 0; font-size:clamp(96px, min(16.5vw, 25.5svh), 240px); line-height:.98; letter-spacing:-.065em; color:#fff; text-shadow:0 0 .34em rgba(249,115,22,.75), 0 .03em .12em rgba(120,42,0,.9); font-variant-numeric:lining-nums; }
 .combo-price small{ margin:.3em .2em 0 0; font-size:.3em; line-height:1; letter-spacing:-.03em; color:var(--orange-hi); text-shadow:none; }
-.lancamento-hero.combo-hero > .combo-in > .combo-soma{ max-width:none; margin:min(1.4svh, 10px) 0 0; font-size:clamp(16px, 1.45vw, 20px); line-height:1.45; color:#D6D6DC; }
-.combo-soma s{ position:relative; display:inline-block; margin-left:.15em; color:#fff; font-family:'Manrope',sans-serif; font-size:1.3em; font-weight:800; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
-.combo-soma s::after{ content:""; position:absolute; left:-4%; right:-4%; top:50%; height:3px; border-radius:2px; background:var(--orange); transform:rotate(-7deg); opacity:.92; }
 .combo-wa{ position:relative; display:inline-flex; align-items:center; gap:18px; margin-top:min(2.4svh, 22px); padding:17px 40px 17px 28px; border-radius:22px; background:#25D366; color:#04210F; text-align:left; box-shadow:0 26px 60px -22px rgba(37,211,102,.85); transition:background-color .2s ease, transform .25s var(--ease); }
 .combo-wa:hover{ background:#3BE57B; transform:translateY(-3px); }
 .combo-wa:focus-visible, .combo-ver:focus-visible{ outline:3px solid #fff; outline-offset:4px; }
 .combo-wa svg{ flex:none; width:46px; height:46px; }
 .combo-wa strong{ display:block; font-family:'Manrope',sans-serif; font-size:clamp(22px, 2vw, 29px); font-weight:800; line-height:1.12; letter-spacing:-.03em; }
 .combo-wa small{ display:block; margin-top:2px; font-size:15px; font-weight:600; color:#0B4724; }
-.lancamento-hero.combo-hero > .combo-in > .combo-nota{ margin:min(1.4svh, 12px) 0 0; max-width:none; font-size:15px; line-height:1.5; color:#A9A9B2; }
-.combo-ver{ display:inline-block; margin-right:6px; padding:6px 4px; font-size:15px; font-weight:600; color:#D6D6DC; text-decoration:underline; text-decoration-color:rgba(255,255,255,.3); text-underline-offset:5px; }
+.lancamento-hero.combo-hero > .combo-in > .of-desconto{ max-width:none; margin:min(1.6svh, 14px) 0 0; font-size:clamp(20px, min(1.9vw, 3.3svh), 27px); line-height:1.2; color:#1B0C00; }
+.combo-ver{ margin-top:min(1.4svh, 12px); padding:6px 4px; font-size:15px; font-weight:600; color:#D6D6DC; text-decoration:underline; text-decoration-color:rgba(255,255,255,.3); text-underline-offset:5px; }
 .combo-ver:hover{ color:#fff; text-decoration-color:var(--orange-hi); }
 .sticky-cta .combo-wa-sm{ display:inline-flex; align-items:center; gap:8px; background:#25D366; color:#04210F; font-weight:800; white-space:nowrap; }
 [data-of-curto]{ font-variant-numeric:tabular-nums; color:var(--orange-hi); }
