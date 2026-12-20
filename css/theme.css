@@ -1570,3 +1570,75 @@ html.bf-curso-oferta .price-panel .p-value{ color:#FF8A2B; text-shadow:0 0 30px 
   .bf-final{ padding:64px 0 84px; }
   .bf-final-card{ padding:44px 18px 42px; border-radius:24px; }
 }
+
+/* =======================================================================
+   23. OFERTA "TODOS OS CURSOS" (capa da home)
+   Prazo, número do WhatsApp e liga/desliga ficam em js/oferta.js.
+   ======================================================================= */
+html:not(.oferta) .oferta-only, html.oferta .oferta-hide{ display:none !important; }
+.combo-hero{ display:flex; align-items:center; justify-content:center; isolation:isolate; min-height:clamp(440px, calc(100svh - 130px), 860px); background:#050505; text-align:center; }
+.combo-hero::after, .combo-hero > svg, .combo-hero > .fx-circuits{ display:none; }
+.combo-wall{ position:absolute; z-index:0; inset:-14% -8%; display:flex; flex-direction:column; justify-content:center; gap:18px; transform:rotate(-7deg); pointer-events:none; --w:clamp(170px, 16.5vw, 250px); }
+.combo-row{ flex:none; }
+.combo-track{ display:flex; width:max-content; }
+.combo-track img{ flex:none; width:var(--w); height:auto; aspect-ratio:4/5; margin-right:18px; border-radius:14px; object-fit:cover; background:#111; }
+.combo-row:nth-child(even) .combo-track{ transform:translateX(-50%); }
+/* o preto que engole as capas: nenhum lado termina em linha reta */
+.combo-veil{ position:absolute; z-index:1; inset:0; pointer-events:none; background:
+  linear-gradient(180deg, #050505 0, rgba(5,5,5,.25) 9%, transparent 20%, transparent 76%, rgba(5,5,5,.45) 89%, #050505 100%),
+  linear-gradient(90deg, #050505 0, transparent 9%, transparent 91%, #050505 100%); }
+.lancamento-hero.combo-hero > .combo-in{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; width:fit-content; max-width:100%; padding:24px 32px 30px; }
+/* sombra macia com o formato do texto: as capas somem atrás dele e ficam nítidas nos lados */
+.combo-in::after{ content:""; position:absolute; z-index:-2; inset:-30px -26px; border-radius:120px; background:#050505; filter:blur(46px); pointer-events:none; }
+.combo-in::before{ content:""; position:absolute; z-index:-1; left:50%; top:46%; width:min(920px, 110vw); height:62%; transform:translate(-50%,-50%); background:radial-gradient(closest-side, rgba(249,115,22,.34), rgba(249,115,22,.1) 55%, transparent); pointer-events:none; }
+.combo-hero h1{ margin:0; font-family:'Manrope',sans-serif; font-weight:800; color:#fff; }
+.combo-top, .combo-por, .combo-price{ display:block; }
+.combo-top{ font-size:clamp(34px, min(4.5vw, 7.4svh), 66px); line-height:1.04; letter-spacing:-.04em; }
+.combo-top em{ font-style:normal; color:var(--orange-hi); }
+.combo-por{ margin-top:min(2svh, 16px); font-size:clamp(19px, min(2vw, 3.4svh), 28px); line-height:1.2; letter-spacing:-.01em; color:#FFC79C; }
+.combo-price{ position:relative; display:inline-flex; align-items:flex-start; margin:-.02em 0 0; font-size:clamp(96px, min(16.5vw, 25.5svh), 240px); line-height:.98; letter-spacing:-.065em; color:#fff; text-shadow:0 0 .34em rgba(249,115,22,.75), 0 .03em .12em rgba(120,42,0,.9); font-variant-numeric:lining-nums; }
+.combo-price small{ margin:.3em .2em 0 0; font-size:.3em; line-height:1; letter-spacing:-.03em; color:var(--orange-hi); text-shadow:none; }
+.lancamento-hero.combo-hero > .combo-in > .combo-soma{ max-width:none; margin:min(1.4svh, 10px) 0 0; font-size:clamp(16px, 1.45vw, 20px); line-height:1.45; color:#D6D6DC; }
+.combo-soma s{ position:relative; display:inline-block; margin-left:.15em; color:#fff; font-family:'Manrope',sans-serif; font-size:1.3em; font-weight:800; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
+.combo-soma s::after{ content:""; position:absolute; left:-4%; right:-4%; top:50%; height:3px; border-radius:2px; background:var(--orange); transform:rotate(-7deg); opacity:.92; }
+.combo-wa{ position:relative; display:inline-flex; align-items:center; gap:18px; margin-top:min(2.4svh, 22px); padding:17px 40px 17px 28px; border-radius:22px; background:#25D366; color:#04210F; text-align:left; box-shadow:0 26px 60px -22px rgba(37,211,102,.85); transition:background-color .2s ease, transform .25s var(--ease); }
+.combo-wa:hover{ background:#3BE57B; transform:translateY(-3px); }
+.combo-wa:focus-visible, .combo-ver:focus-visible{ outline:3px solid #fff; outline-offset:4px; }
+.combo-wa svg{ flex:none; width:46px; height:46px; }
+.combo-wa strong{ display:block; font-family:'Manrope',sans-serif; font-size:clamp(22px, 2vw, 29px); font-weight:800; line-height:1.12; letter-spacing:-.03em; }
+.combo-wa small{ display:block; margin-top:2px; font-size:15px; font-weight:600; color:#0B4724; }
+.lancamento-hero.combo-hero > .combo-in > .combo-nota{ margin:min(1.4svh, 12px) 0 0; max-width:none; font-size:15px; line-height:1.5; color:#A9A9B2; }
+.combo-ver{ display:inline-block; margin-right:6px; padding:6px 4px; font-size:15px; font-weight:600; color:#D6D6DC; text-decoration:underline; text-decoration-color:rgba(255,255,255,.3); text-underline-offset:5px; }
+.combo-ver:hover{ color:#fff; text-decoration-color:var(--orange-hi); }
+.sticky-cta .combo-wa-sm{ display:inline-flex; align-items:center; gap:8px; background:#25D366; color:#04210F; font-weight:800; white-space:nowrap; }
+[data-of-curto]{ font-variant-numeric:tabular-nums; color:var(--orange-hi); }
+.sticky-cta .combo-wa-sm:hover{ background:#3BE57B; }
+.combo-wa-sm svg{ width:20px; height:20px; flex:none; }
+.combo-curto{ display:none; }
+.combo-hero .of-relogio{ margin-top:min(2.4svh, 22px); }
+@media (max-width:600px){ .combo-curto{ display:inline; } .combo-longo{ display:none; } .sticky-copy .combo-curto{ display:block; color:#fff; font-size:15px; font-weight:800; } .sticky-copy.oferta-only .sticky-price{ font-size:13.5px; }  .sticky-cta .combo-wa-sm{ padding:12px 16px; } }
+html.bf .combo-wa-sm.bf-hide{ display:none !important; }
+@keyframes comboAnda{ to{ transform:translateX(-50%); } }
+@keyframes comboVolta{ from{ transform:translateX(-50%); } to{ transform:translateX(0); } }
+@keyframes comboPulso{ 0%{ box-shadow:0 26px 60px -22px rgba(37,211,102,.85), 0 0 0 0 rgba(37,211,102,.5); } 70%,100%{ box-shadow:0 26px 60px -22px rgba(37,211,102,.85), 0 0 0 var(--anel, 18px) rgba(37,211,102,0); } }
+@media (prefers-reduced-motion: no-preference){
+  .combo-track{ animation:comboAnda 90s linear infinite; }
+  .combo-row:nth-child(even) .combo-track{ animation:comboVolta 110s linear infinite; }
+  .combo-wa{ animation:comboPulso 2.4s ease-out infinite; }
+}
+@media (max-width:760px){
+  .combo-hero{ align-items:flex-start; min-height:0; --topo:clamp(62px, 12.5svh, 128px); }
+  /* enquanto o botão grande está na tela, a bolinha do WhatsApp sai da frente dele */
+  .vendo-oferta .whatsapp-float{ opacity:0; visibility:hidden; pointer-events:none; }
+  .combo-wall{ inset:-40px -30% auto; gap:10px; justify-content:flex-start; --w:118px; }
+  .combo-track img{ margin-right:10px; border-radius:10px; }
+  .combo-veil{ background:linear-gradient(180deg, rgba(5,5,5,.5) 0, rgba(5,5,5,.05) 40px, rgba(5,5,5,.4) calc(var(--topo) - 34px), rgba(5,5,5,.93) calc(var(--topo) + 26px), #050505 calc(var(--topo) + 90px)), linear-gradient(90deg, #050505 0, transparent 12%, transparent 88%, #050505 100%); }
+  .lancamento-hero.combo-hero > .combo-in{ width:100%; padding:var(--topo) 20px 40px; }
+  .combo-in::after{ display:none; }
+  .combo-top{ font-size:clamp(32px, 10.2vw, 46px); }
+  .combo-top > span{ display:block; }
+  .combo-price{ font-size:clamp(88px, 29vw, 150px); }
+  .combo-wa{ width:100%; justify-content:center; gap:14px; padding:17px 14px; }
+  .combo-wa svg{ width:40px; height:40px; }
+  .combo-wa{ --anel:9px; }
+}

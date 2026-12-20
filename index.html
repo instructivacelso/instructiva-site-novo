@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Escola Instructiva</title>
-<meta name="description" content="Cursos técnicos de eletrônica e manutenção com o Prof. Celso Muniz, 38 anos de bancada. Lançamento: Especialista em Inversores de Frequência e Softstarter em até 12x de R$ 177,58.">
+<meta name="description" content="Todos os cursos da Escola Instructiva por apenas R$ 1.997. Cursos técnicos de eletrônica e manutenção com o Prof. Celso Muniz, 38 anos de bancada.">
 <meta name="theme-color" content="#050505">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Escola Instructiva">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Lançamento: Especialista em Inversores de Frequência e Softstarter | Escola Instructiva">
-<meta property="og:description" content="Testes práticos de diodos, MOSFETs, IGBTs e SCRs, arquitetura de inversores e validação pós-reparo. Em até 12x de R$ 177,58.">
+<meta property="og:title" content="Todos os cursos da Instructiva por R$ 1.997">
+<meta property="og:description" content="Todos os cursos de eletrônica e manutenção com o Prof. Celso Muniz. Chame no WhatsApp e garanta.">
 <meta property="og:url" content="%SITE_URL%/">
-<meta property="og:image" content="%SITE_URL%/assets/img/og/softstarter-lancamento.jpg">
+<meta property="og:image" content="%SITE_URL%/assets/img/og/todos-os-cursos-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
 <script src="js/black-friday.js"></script>
+<script src="js/oferta.js"></script>
 </head>
 <body>
 
@@ -170,6 +171,41 @@
   <div class="bf-ledstrip bf-ledstrip--bottom" aria-hidden="true"></div>
 </section>
 
+<section class="promo-mega-hero lancamento-hero combo-hero bf-hide" id="todos-os-cursos">
+  <div class="combo-wall" id="comboWall" aria-hidden="true"></div>
+  <div class="combo-veil" aria-hidden="true"></div>
+  <script>
+    /* parede de capas: 4 fileiras com os cursos, passando sem fim */
+    (function () {
+      var C = ['inversores-solares', 'televisores', 'emac', 'odonto-esteticos', 'fontes-chaveadas', 'esteira-de-academias',
+               'manuseio-de-osciloscopio', 'amplificadores-de-audio', 'softstarter', 'eletronica-inicial', 'tecnologias-inverter'];
+      var html = '';
+      [0, 3, 6, 9].forEach(function (inicio) {
+        var f = C.slice(inicio).concat(C.slice(0, inicio)).map(function (n) {
+          return '<img src="assets/img/todos/' + n + '.webp" alt="" width="400" height="500" decoding="async">';
+        }).join('');
+        html += '<div class="combo-row"><div class="combo-track">' + f + f + '</div></div>';
+      });
+      document.getElementById('comboWall').innerHTML = html;
+    })();
+  </script>
+  <div class="wrap combo-in">
+    <h1>
+      <span class="combo-top">TODOS os cursos <span>da <em>Instructiva</em></span></span>
+      <span class="combo-por">por apenas</span>
+      <span class="combo-price"><small>R$</small>1.997</span>
+    </h1>
+    <p class="combo-soma"><span class="combo-longo">Só os que já estão no site somam</span><span class="combo-curto">Só os do site já somam</span> <s>R$&nbsp;17.591,70</s></p>
+    <div class="of-relogio" role="timer" aria-label="Tempo até o fim da oferta"><em>Encerra em</em><span><b data-of="d">4</b><i data-of-dias>dias</i></span><span><b data-of="h">00</b><i>horas</i></span><span><b data-of="m">00</b><i>min</i></span><span><b data-of="s">00</b><i>seg</i></span></div>
+    <a class="combo-wa" data-oferta-wa href="https://wa.me/5544998500211" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.373 3 4 8.373 4 15.004c0 2.647.86 5.096 2.318 7.077L4.6 28.4l6.5-1.677a11.93 11.93 0 0 0 4.9 1.043h.004c6.63 0 12.004-5.373 12.004-12.004C28.008 8.373 22.635 3 16.004 3Zm7.03 17.06c-.297.833-1.47 1.526-2.404 1.727-.639.136-1.473.245-4.28-.92-3.59-1.49-5.9-5.14-6.08-5.38-.176-.24-1.454-1.938-1.454-3.696 0-1.757.918-2.62 1.245-2.98.297-.325.647-.407.863-.407.216 0 .432.002.62.011.216.01.482-.082.754.575.297.72.008 2.06.008 2.06s-.44.505-.19 1.166c.43 1.14 1.87 2.5 2.05 2.68.18.18 1.6 1.62 2.79 2.06.66.244 1.09.207 1.33-.05.24-.257.68-.83.87-1.08.19-.25.38-.207.63-.13.25.08 1.58.76 1.86.93.28.17.46.256.53.396.07.14.07.81-.227 1.643Z"/></svg>
+      <span><strong>Quero todos os cursos</strong><small>Chamar no WhatsApp</small></span>
+    </a>
+    <p class="combo-nota"><a class="combo-ver" href="cursos.html">Ver os cursos</a> Livros não inclusos.</p>
+  </div>
+</section>
+<!-- capa normal: entra sozinha quando a oferta acaba (prazo em js/oferta.js) -->
+<template id="capaNormal">
 <section class="promo-mega-hero lancamento-hero bf-hide">
   <div class="hero-launch-art" aria-hidden="true">
     <div class="art-glow"></div>
@@ -202,6 +238,10 @@
   </div>
   <a class="scroll-cue" href="#beneficios" aria-label="Ver mais"><span></span></a>
 </section>
+</template>
+<script>
+  if (!document.documentElement.classList.contains('oferta')) document.getElementById('todos-os-cursos').replaceWith(document.getElementById('capaNormal').content);
+</script>
 
 <section class="stats-strip bf-hide" aria-label="A Escola Instructiva em números">
   <div class="wrap stats-grid">
@@ -825,13 +865,18 @@
 </footer>
 <div class="sticky-cta" id="stickyCta">
   <div class="wrap sticky-inner">
-    <span class="sticky-copy bf-hide"><strong>Lançamento: Inversores de Frequência e Softstarter</strong><span class="sticky-dash"> — </span><span class="sticky-price">12x de R$ 177,58</span></span>
-    <a href="https://instructiva.co/2151741" class="btn btn-cta btn-sm bf-hide" target="_blank" rel="noopener">Garantir vaga</a>
+    <span class="sticky-copy bf-hide oferta-hide"><strong>Lançamento: Inversores de Frequência e Softstarter</strong><span class="sticky-dash"> — </span><span class="sticky-price">12x de R$ 177,58</span></span>
+    <a href="https://instructiva.co/2151741" class="btn btn-cta btn-sm bf-hide oferta-hide" target="_blank" rel="noopener">Garantir vaga</a>
+    <span class="sticky-copy bf-hide oferta-only"><strong>Todos os cursos por R$ 1.997</strong><span class="combo-curto">Todos por R$ 1.997</span><span class="sticky-dash"> — </span><span class="sticky-price">acaba em <b data-of-curto>--:--:--</b></span></span>
+    <a class="btn btn-sm combo-wa-sm bf-hide oferta-only" data-oferta-wa href="https://wa.me/5544998500211" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.373 3 4 8.373 4 15.004c0 2.647.86 5.096 2.318 7.077L4.6 28.4l6.5-1.677a11.93 11.93 0 0 0 4.9 1.043h.004c6.63 0 12.004-5.373 12.004-12.004C28.008 8.373 22.635 3 16.004 3Zm7.03 17.06c-.297.833-1.47 1.526-2.404 1.727-.639.136-1.473.245-4.28-.92-3.59-1.49-5.9-5.14-6.08-5.38-.176-.24-1.454-1.938-1.454-3.696 0-1.757.918-2.62 1.245-2.98.297-.325.647-.407.863-.407.216 0 .432.002.62.011.216.01.482-.082.754.575.297.72.008 2.06.008 2.06s-.44.505-.19 1.166c.43 1.14 1.87 2.5 2.05 2.68.18.18 1.6 1.62 2.79 2.06.66.244 1.09.207 1.33-.05.24-.257.68-.83.87-1.08.19-.25.38-.207.63-.13.25.08 1.58.76 1.86.93.28.17.46.256.53.396.07.14.07.81-.227 1.643Z"/></svg><span>Chamar<span class="combo-longo"> no WhatsApp</span></span></a>
     <span class="sticky-copy bf-only"><strong>Black Friday Instructiva</strong><span class="sticky-dash"> — </span><span class="sticky-price">acaba em <b data-bf-countdown-compact>--:--:--</b></span></span>
     <a href="#ofertas" class="btn btn-cta btn-sm bf-only">Ver ofertas</a>
   </div>
 </div>
 <script>
+  if ('IntersectionObserver' in window && document.querySelector('.combo-wa')) new IntersectionObserver(function (en) {
+    document.body.classList.toggle('vendo-oferta', en[en.length - 1].isIntersecting);
+  }).observe(document.querySelector('.combo-wa'));
   var stickyCta = document.getElementById('stickyCta');
   var trigger = document.querySelector(document.documentElement.classList.contains('bf') ? '.bf-hero' : '.lancamento-hero');
   window.addEventListener('scroll', function(){

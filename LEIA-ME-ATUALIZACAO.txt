@@ -1,28 +1,25 @@
-ATUALIZAÇÃO DO SITE — CAPA DO LANÇAMENTO: SOFTSTARTER
-=====================================================
+ATUALIZAÇÃO DO SITE — OFERTA "TODOS OS CURSOS POR R$ 1.997"
+==========================================================
 
 O QUE MUDOU
-- Capa da home: sai o Odonto, entra "Especialista em Inversores de Frequência
-  e Softstarter" (selo "Lançamento da semana", etiquetas Inversores,
-  Softstarter, IGBTs e SCRs, Modulação PWM, 12x de R$ 177,58).
-  Botão "Garantir minha vaga" -> instructiva.co/2151741 (checkout conferido:
-  12x R$ 177,58 ou R$ 1.697,00) e "Ver o que você aprende" -> página do curso.
-- Barra de categorias: o "NOVO" saiu do Odonto e foi pro "Softstarter"
-  (leva direto pra página do curso). Odonto Médico continua na barra.
-- Barra fixa de baixo da home: "Lançamento: Inversores de Frequência e
-  Softstarter — 12x de R$ 177,58".
-- Prévia de link da home (WhatsApp/Facebook): imagem nova
-  (assets/img/og/softstarter-lancamento.jpg).
-- css/theme.css: título da capa um pouco menor quando o nome do curso é longo.
-- O curso de Odonto continua com o preço de lançamento (12x R$ 169,70) na
-  página dele e no catálogo.
-- server.js vai de novo: no último envio ele não subiu, e o WhatsApp padrão do
-  popup ainda estava o antigo (agora é o da Lara).
+- Capa da home com a oferta, contagem regressiva e botão grande do WhatsApp.
+- Popup novo em todas as páginas: oferta + contagem, sem foto e sem formulário.
+  O botão abre direto o WhatsApp do Thiago, (44) 99850-0211.
+- Barra de baixo da home e imagem do link compartilhado com a oferta.
+
+PRAZO E WHATSAPP: tudo no arquivo js/oferta.js (suba só ele pra mudar)
+- fim: '2026-12-23T23:59:59-03:00'   -> quarta, 23/12, 23:59 (Brasília)
+- whatsapp: '5544998500211'
+- ativo: true  -> troque por false pra desligar antes
+Quando o prazo acaba, voltam sozinhos: a capa do Softstarter, o popup normal
+(com a Lara) e a barra de baixo.
+
+DEPOIS QUE A OFERTA ACABAR
+- A imagem e o texto do link compartilhado (og:title, og:description, og:image
+  e description, no topo do index.html) não mudam sozinhos.
 
 COMO SUBIR NO GITHUB (pelo site)
 1. Descompacte este zip.
-2. No repositório (logado como instructivacelso), clique em "Add file" > "Upload files".
-3. Arraste TUDO que está dentro da pasta descompactada (pastas assets e css e
-   os arquivos index.html e server.js). Ele substitui os antigos.
-4. Em "Commit changes", escreva "Capa: lancamento Softstarter" e confirme.
-   O Railway atualiza o site sozinho em ~1 minuto.
+2. No repositório (logado como instructivacelso): "Add file" > "Upload files".
+3. Arraste as pastas assets, css e js e o arquivo index.html.
+4. Em "Commit changes", escreva "Oferta: todos os cursos 1997" e confirme.
