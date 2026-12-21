@@ -232,3 +232,42 @@
   .of-wa small{ font-size:14.5px; white-space:nowrap; }
 }
 @media (max-height:640px){ .of-capas{ height:92px; } .of-corpo h3 strong{ font-size:108px; } .of-corpo .of-relogio{ margin:10px 0 14px; } }
+
+/* faixa laranja no topo das páginas (dentro do <header>, desce junto com a tela) */
+.of-faixa{ display:flex; align-items:center; justify-content:center; gap:22px; padding:8px 20px; background:#F56600; color:#170A02; text-decoration:none; font-family:'Manrope',sans-serif; }
+.of-faixa:hover{ background:#FF7411; }
+.menu-open .of-faixa{ display:none; }
+.of-faixa-txt{ display:flex; align-items:baseline; gap:14px; min-width:0; }
+.of-faixa-txt b{ font-size:18px; font-weight:800; letter-spacing:-.025em; }
+.of-faixa-txt i{ font-family:'Inter',sans-serif; font-style:normal; font-size:15px; font-weight:600; white-space:nowrap; }
+.of-faixa [data-of-curto], .of-leve [data-of-curto], .of-opcao [data-of-curto]{ color:inherit; font-variant-numeric:tabular-nums; }
+.of-faixa-btn{ display:inline-flex; align-items:center; gap:8px; flex:none; padding:7px 15px 7px 11px; border-radius:11px; background:#170A02; color:#fff; font-size:14.5px; font-weight:800; white-space:nowrap; }
+.of-faixa-btn svg{ width:20px; height:20px; color:#25D366; }
+.of-faixa:focus-visible, .of-leve:focus-visible{ outline:3px solid #fff; outline-offset:-3px; }
+@media (min-width:1101px){ .com-faixa .buy-card{ top:146px; } }
+
+/* aviso ao lado do preço de cada curso */
+.of-leve{ display:block; margin:0 0 18px; padding:16px 18px 15px; border-radius:18px; background:#F56600; color:#170A02; text-align:left; text-decoration:none; font-family:'Inter',sans-serif; transition:background-color .2s ease; }
+.of-leve:hover{ background:#FF7411; }
+.of-leve b{ display:block; font-family:'Manrope',sans-serif; font-size:21px; font-weight:800; line-height:1.18; letter-spacing:-.03em; text-wrap:balance; }
+.of-leve > span{ display:block; margin-top:5px; font-size:14.5px; font-weight:600; line-height:1.4; }
+.of-leve em{ display:flex; align-items:center; justify-content:center; gap:9px; margin-top:12px; padding:12px; border-radius:12px; background:#25D366; color:#04210F; font-family:'Manrope',sans-serif; font-style:normal; font-size:17px; font-weight:800; letter-spacing:-.02em; }
+.of-leve em svg{ width:24px; height:24px; }
+.of-leve small{ display:block; margin-top:9px; text-align:center; font-size:14px; font-weight:600; }
+.buy-card .of-leve{ margin:14px 0 18px; }
+
+/* opção da oferta na janela do WhatsApp */
+.of-opcao{ text-decoration:none; }
+.of-opcao-ico{ display:grid; place-items:center; flex:0 0 auto; width:48px; height:48px; border-radius:50%; background:#25D366; color:#fff; }
+.of-opcao-ico svg{ width:28px; height:28px; }
+
+@media (max-width:760px){
+  .vendo-leve .whatsapp-float{ opacity:0; visibility:hidden; pointer-events:none; }
+  .of-faixa{ justify-content:space-between; gap:10px; padding:7px 14px 7px 16px; }
+  .of-faixa-txt{ flex-direction:column; gap:0; }
+  .of-faixa-txt b{ font-size:15.5px; line-height:1.2; }
+  .of-faixa-txt i{ font-size:13px; line-height:1.3; }
+  .of-faixa-btn{ padding:10px 14px 10px 10px; font-size:0; gap:7px; }
+  .of-faixa-btn::after{ content:"Chamar"; font-size:14.5px; }
+  .of-faixa-btn span{ display:none; }
+}

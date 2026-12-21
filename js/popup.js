@@ -1,6 +1,7 @@
 /* =======================================================================
    POPUP DE CAPTURA ("Não sabe qual curso escolher?")
-   Aparece uma vez por sessão: depois de 30s na página, quando o mouse sai
+   Aparece uma vez por sessão: depois de 30s na página (12s durante a oferta,
+   25s na home), quando o mouse sai
    pelo topo (computador) ou quando a pessoa troca de aba (celular).
    Os textos, o número do WhatsApp e o liga/desliga vêm do painel (/api/config).
    Teste: abra qualquer página com ?popup=teste no fim do endereço.
@@ -67,14 +68,16 @@
   // ---------------------------------------------------------------- oferta "todos os cursos"
   function emOferta() { return !!(window.INSTRUCTIVA_OFERTA && window.INSTRUCTIVA_OFERTA.ativo); }
   // a home já carrega js/oferta.js no topo; nas outras páginas ele entra por aqui
+  var pedido = null;
   function carregarOferta() {
-    return new Promise(function (ok) {
+    return pedido || (pedido = new Promise(function (ok) {
       if (window.INSTRUCTIVA_OFERTA) return ok();
       var s = document.createElement('script');
       s.src = asset('js/oferta.js'); s.onload = s.onerror = function () { ok(); };
       document.head.appendChild(s);
-    });
+    }));
   }
+  carregarOferta();   // já pede agora, pra faixa do topo aparecer junto com a página
   function buildOferta() {
     var capas = ['inversores-solares', 'televisores', 'emac', 'odonto-esteticos', 'fontes-chaveadas', 'esteira-de-academias',
       'manuseio-de-osciloscopio', 'amplificadores-de-audio', 'softstarter', 'eletronica-inicial', 'tecnologias-inverter'].map(function (n) {
@@ -92,7 +95,7 @@
           '<h3 id="exitPopupTitle">Leve TODOS os cursos por <strong><small>R$</small>1.997</strong></h3>' +
           '<p class="of-desconto">Mais de 90% de desconto</p>' +
           '<div class="of-relogio" role="timer" aria-label="Tempo até o fim da oferta"><em>Encerra em</em><span><b data-of="d">4</b><i data-of-dias>dias</i></span><span><b data-of="h">00</b><i>horas</i></span><span><b data-of="m">00</b><i>min</i></span><span><b data-of="s">00</b><i>seg</i></span></div>' +
-          '<a class="of-wa" data-oferta-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.373 3 4 8.373 4 15.004c0 2.647.86 5.096 2.318 7.077L4.6 28.4l6.5-1.677a11.93 11.93 0 0 0 4.9 1.043h.004c6.63 0 12.004-5.373 12.004-12.004C28.008 8.373 22.635 3 16.004 3Zm7.03 17.06c-.297.833-1.47 1.526-2.404 1.727-.639.136-1.473.245-4.28-.92-3.59-1.49-5.9-5.14-6.08-5.38-.176-.24-1.454-1.938-1.454-3.696 0-1.757.918-2.62 1.245-2.98.297-.325.647-.407.863-.407.216 0 .432.002.62.011.216.01.482-.082.754.575.297.72.008 2.06.008 2.06s-.44.505-.19 1.166c.43 1.14 1.87 2.5 2.05 2.68.18.18 1.6 1.62 2.79 2.06.66.244 1.09.207 1.33-.05.24-.257.68-.83.87-1.08.19-.25.38-.207.63-.13.25.08 1.58.76 1.86.93.28.17.46.256.53.396.07.14.07.81-.227 1.643Z"/></svg><span><b>Quero todos os cursos</b><small>Falar com o Thiago no WhatsApp</small></span></a>' +
+          '<a class="of-wa" data-oferta-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.373 3 4 8.373 4 15.004c0 2.647.86 5.096 2.318 7.077L4.6 28.4l6.5-1.677a11.93 11.93 0 0 0 4.9 1.043h.004c6.63 0 12.004-5.373 12.004-12.004C28.008 8.373 22.635 3 16.004 3Zm7.03 17.06c-.297.833-1.47 1.526-2.404 1.727-.639.136-1.473.245-4.28-.92-3.59-1.49-5.9-5.14-6.08-5.38-.176-.24-1.454-1.938-1.454-3.696 0-1.757.918-2.62 1.245-2.98.297-.325.647-.407.863-.407.216 0 .432.002.62.011.216.01.482-.082.754.575.297.72.008 2.06.008 2.06s-.44.505-.19 1.166c.43 1.14 1.87 2.5 2.05 2.68.18.18 1.6 1.62 2.79 2.06.66.244 1.09.207 1.33-.05.24-.257.68-.83.87-1.08.19-.25.38-.207.63-.13.25.08 1.58.76 1.86.93.28.17.46.256.53.396.07.14.07.81-.227 1.643Z"/></svg><span><b>Falar com o Thiago</b><small>Tire sua dúvida antes de decidir</small></span></a>' +
           '<button type="button" class="of-nao">Agora não</button>' +
         '</div>' +
       '</div>';
@@ -367,8 +370,10 @@
 
     setTimeout(function () { armed = true; }, ARM_DELAY_MS);
 
-    // tempo na pagina: mostra sozinho depois de 30s (se ja nao apareceu por outro gatilho)
-    setTimeout(function () { triggerPopup(overlay); }, 30000);
+    // tempo na pagina: mostra sozinho (se ja nao apareceu por outro gatilho). Normal: 30s.
+    // Na oferta: 12s, e 25s na home, onde a capa ja mostra a oferta
+    var espera = !emOferta() ? 30000 : document.getElementById('todos-os-cursos') ? 25000 : 12000;
+    setTimeout(function () { triggerPopup(overlay); }, espera);
 
     // desktop: intencao de sair pelo topo da tela
     document.addEventListener('mouseleave', function (e) {

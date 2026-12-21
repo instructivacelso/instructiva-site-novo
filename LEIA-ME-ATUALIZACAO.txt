@@ -1,18 +1,22 @@
-ATUALIZAÇÃO DO SITE — OFERTA "TODOS OS CURSOS POR R$ 1.997"
-==========================================================
+ATUALIZAÇÃO DO SITE — CAPA NOVA E OFERTA EM TODAS AS PÁGINAS
+============================================================
 
 O QUE MUDOU
-- Capa da home com a oferta, contagem regressiva e botão grande do WhatsApp.
-- Popup novo em todas as páginas: oferta + contagem, sem foto e sem formulário.
-  O botão abre direto o WhatsApp do Thiago, (44) 99850-0211.
-- Barra de baixo da home e imagem do link compartilhado com a oferta.
+- Capa da home: laranja, com o Prof. Celso, preço em cartão branco, botão
+  "Falar com o Thiago" e 3 perguntas prontas que abrem o WhatsApp.
+- Faixa laranja com a oferta e a contagem no topo das outras páginas.
+- Páginas de curso: aviso embaixo do botão de compra ("Por mais R$ 300, leve
+  TODOS os cursos"). A conta sai do preço que está na própria página.
+  Nas páginas de livro o aviso não aparece, porque livro não entra na oferta.
+- Bolinha verde do WhatsApp: a oferta virou a primeira opção, com o Thiago.
+- Popup: aparece depois de 12s (25s na home). Antes eram 30s.
+- A mensagem que chega diz qual curso a pessoa estava vendo.
 
 PRAZO E WHATSAPP: tudo no arquivo js/oferta.js (suba só ele pra mudar)
 - fim: '2026-12-23T23:59:59-03:00'   -> quarta, 23/12, 23:59 (Brasília)
 - whatsapp: '5544998500211'
 - ativo: true  -> troque por false pra desligar antes
-Quando o prazo acaba, voltam sozinhos: a capa do Softstarter, o popup normal
-(com a Lara) e a barra de baixo.
+Quando o prazo acaba, tudo isso sai sozinho e o site volta ao normal.
 
 DEPOIS QUE A OFERTA ACABAR
 - A imagem e o texto do link compartilhado (og:title, og:description, og:image
@@ -21,5 +25,5 @@ DEPOIS QUE A OFERTA ACABAR
 COMO SUBIR NO GITHUB (pelo site)
 1. Descompacte este zip.
 2. No repositório (logado como instructivacelso): "Add file" > "Upload files".
-3. Arraste as pastas assets, css e js e o arquivo index.html.
-4. Em "Commit changes", escreva "Oferta: todos os cursos 1997" e confirme.
+3. Arraste as pastas assets, css e js e o arquivo index.html, tudo de uma vez.
+4. Em "Commit changes", escreva "Capa nova e oferta em todas as páginas" e confirme.
