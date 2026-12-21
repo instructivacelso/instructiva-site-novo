@@ -1,22 +1,24 @@
-ATUALIZAÇÃO DO SITE — CAPA NOVA E OFERTA EM TODAS AS PÁGINAS
+ATUALIZAÇÃO DO SITE — SÓ O THIAGO NAS VENDAS + CAPA NOVA
 ============================================================
+Este pacote já traz junto a capa nova e a oferta em todas as páginas
+(instructiva-site-capa-nova). Pode subir só este.
 
 O QUE MUDOU
-- Capa da home: laranja, com o Prof. Celso, preço em cartão branco, botão
-  "Falar com o Thiago" e 3 perguntas prontas que abrem o WhatsApp.
-- Faixa laranja com a oferta e a contagem no topo das outras páginas.
-- Páginas de curso: aviso embaixo do botão de compra ("Por mais R$ 300, leve
-  TODOS os cursos"). A conta sai do preço que está na própria página.
-  Nas páginas de livro o aviso não aparece, porque livro não entra na oferta.
-- Bolinha verde do WhatsApp: a oferta virou a primeira opção, com o Thiago.
-- Popup: aparece depois de 12s (25s na home). Antes eram 30s.
-- A mensagem que chega diz qual curso a pessoa estava vendo.
+- A Lara saiu do site inteiro (nome, foto e número). Todo botão de venda agora
+  cai no WhatsApp do Thiago: 44 99850-0211.
+- "Quero adquirir um treinamento" e "Quero me matricular" abrem o WhatsApp
+  direto. Antes passavam por mais uma tela com a foto da Lara.
+- No lugar das fotos ficou o símbolo do WhatsApp.
+- Letícia, Lilian e Vitória continuam só no suporte ao aluno (problema de acesso).
+- Depois que a oferta acabar, o site continua com o Thiago.
 
-PRAZO E WHATSAPP: tudo no arquivo js/oferta.js (suba só ele pra mudar)
-- fim: '2026-12-23T23:59:59-03:00'   -> quarta, 23/12, 23:59 (Brasília)
-- whatsapp: '5544998500211'
-- ativo: true  -> troque por false pra desligar antes
-Quando o prazo acaba, tudo isso sai sozinho e o site volta ao normal.
+ONDE MUDAR O WHATSAPP DE VENDAS
+- js/wa.js (VENDAS): janela do WhatsApp, "Falar com o Thiago" e "Quero me matricular"
+- js/oferta.js (whatsapp): oferta de R$ 1.997 (capa, faixa, aviso, popup)
+- js/popup.js (VENDAS): popup normal, se não houver número salvo no painel
+- loja.html: botão do fim da Loja
+
+PRAZO DA OFERTA: js/oferta.js -> fim: '2026-12-23T23:59:59-03:00'
 
 DEPOIS QUE A OFERTA ACABAR
 - A imagem e o texto do link compartilhado (og:title, og:description, og:image
@@ -25,5 +27,6 @@ DEPOIS QUE A OFERTA ACABAR
 COMO SUBIR NO GITHUB (pelo site)
 1. Descompacte este zip.
 2. No repositório (logado como instructivacelso): "Add file" > "Upload files".
-3. Arraste as pastas assets, css e js e o arquivo index.html, tudo de uma vez.
-4. Em "Commit changes", escreva "Capa nova e oferta em todas as páginas" e confirme.
+3. Arraste as pastas assets, css, cursos e js e os arquivos index.html,
+   loja.html, cursos.html e server.js, tudo de uma vez.
+4. Em "Commit changes", escreva "Só o Thiago nas vendas" e confirme.

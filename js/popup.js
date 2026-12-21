@@ -16,6 +16,8 @@
   var armed = false;
   var shown = false;
   var POPUP_CFG = null;
+  var VENDAS = '5544998500211';                                     // WhatsApp do Thiago
+  var NUMEROS_ANTIGOS = ['5544997571962', '5544920066945'];
 
   // caminho das imagens funciona tanto na raiz quanto em /cursos/
   var SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';
@@ -47,7 +49,7 @@
     } catch (e) { return false; }
   }
 
-  var WA_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35zM12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.06L2 22l5.06-1.35A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>';
+  var WA_ICON = '<svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.373 3 4 8.373 4 15.004c0 2.647.86 5.096 2.318 7.077L4.6 28.4l6.5-1.677a11.93 11.93 0 0 0 4.9 1.043h.004c6.63 0 12.004-5.373 12.004-12.004C28.008 8.373 22.635 3 16.004 3Zm7.03 17.06c-.297.833-1.47 1.526-2.404 1.727-.639.136-1.473.245-4.28-.92-3.59-1.49-5.9-5.14-6.08-5.38-.176-.24-1.454-1.938-1.454-3.696 0-1.757.918-2.62 1.245-2.98.297-.325.647-.407.863-.407.216 0 .432.002.62.011.216.01.482-.082.754.575.297.72.008 2.06.008 2.06s-.44.505-.19 1.166c.43 1.14 1.87 2.5 2.05 2.68.18.18 1.6 1.62 2.79 2.06.66.244 1.09.207 1.33-.05.24-.257.68-.83.87-1.08.19-.25.38-.207.63-.13.25.08 1.58.76 1.86.93.28.17.46.256.53.396.07.14.07.81-.227 1.643Z"/></svg>';
   var ICON_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>';
   var ICON_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -59,7 +61,7 @@
     badge: 'Black Friday Instructiva · Lista VIP',
     title: 'Receba as ofertas da Black Friday antes de todo mundo.',
     highlight: 'Black Friday',
-    sub: 'Deixe seu WhatsApp e a Lara te manda as ofertas em primeira mão, com o curso certo pro seu nível.',
+    sub: 'Deixe seu WhatsApp e o Thiago te manda as ofertas em primeira mão, com o curso certo pro seu nível.',
     ctaText: 'Quero entrar na lista VIP',
     b1: 'Oi! A Black Friday da Instructiva tá no ar 🖤',
     b2: 'Me deixa seu WhatsApp que eu te mando as ofertas primeiro.'
@@ -124,11 +126,11 @@
       '<div class="exit-popup ep2" role="dialog" aria-modal="true" aria-labelledby="exitPopupTitle">' +
         '<button class="exit-popup-close" id="exitPopupClose" aria-label="Fechar">&times;</button>' +
         '<aside class="ep2-side" aria-hidden="true">' +
-          '<img class="ep2-photo" src="' + asset('assets/img/team/lara-retrato.jpg') + '" alt="" width="1198" height="1313">' +
+          '<span class="ep2-zap">' + WA_ICON + '</span>' +
           '<div class="ep2-side-content">' +
             '<div class="ep2-agent">' +
               '<span class="ep2-status"><i></i>' + (online ? 'Online agora' : 'Matrículas e cursos') + '</span>' +
-              '<strong>Lara</strong>' +
+              '<strong>Thiago</strong>' +
             '</div>' +
             '<div class="ep2-chat">' +
               '<div class="ep2-typing"><span></span><span></span><span></span></div>' +
@@ -278,8 +280,10 @@
           var msg = emBlackFriday()
             ? 'Olá! Me chamo ' + name + ' e vim pelo site da Escola Instructiva. Quero entrar na lista VIP da Black Friday.'
             : 'Olá! Me chamo ' + name + ' e vim pelo site da Escola Instructiva. Queria uma ajuda pra escolher o curso certo pra mim.';
-          var waNum = (POPUP_CFG && POPUP_CFG.whatsapp) || '5544997571962';
-          waBtn.href = 'https://wa.me/' + String(waNum).replace(/\D+/g, '') + '?text=' + encodeURIComponent(msg);
+          // número do painel; se ainda estiver salvo lá o de quem já saiu do site, vai pro Thiago
+          var waNum = String((POPUP_CFG && POPUP_CFG.whatsapp) || '').replace(/\D+/g, '');
+          if (!waNum || NUMEROS_ANTIGOS.indexOf(waNum) !== -1) waNum = VENDAS;
+          waBtn.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg);
           formBody.classList.add('hide');
           successState.classList.add('show');
           confetti(overlay.querySelector('.ep2-main'));

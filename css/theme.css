@@ -735,6 +735,7 @@ footer{ position:relative; overflow:hidden; background:var(--dark-0); border-top
   padding:15px 16px; margin-bottom:10px; border-radius:18px; border:1px solid var(--line); background:#fff;
   transition:transform .25s var(--ease), border-color .2s ease, box-shadow .25s ease;
 }
+a.wa2-option{ text-decoration:none; }
 .wa2-option:last-child{ margin-bottom:0; }
 .wa2-option:hover{ transform:translateY(-2px); border-color:rgba(249,115,22,.5); box-shadow:0 16px 30px -20px rgba(249,115,22,.7); }
 .wa2-option.is-primary{ background:linear-gradient(135deg,#FFF3E8 0%,#FFFFFF 75%); border-color:rgba(249,115,22,.35); }
@@ -848,26 +849,14 @@ footer{ position:relative; overflow:hidden; background:var(--dark-0); border-top
 .bg-black .guarantee-banner p{ color:var(--on-dark-2); }
 
 /* ----------------------------------------------------------------- 20
-   LARA EM DESTAQUE + SELO RECLAME AQUI
+   CARTÃO "FALE COM O THIAGO" + SELO RECLAME AQUI
    ----------------------------------------------------------------- */
 /* janela de atendimento → passo "Quero adquirir" */
-.wa2-hero{ position:relative; height:280px; margin-bottom:14px; border-radius:22px; overflow:hidden; background:#1A120C; box-shadow:0 24px 50px -30px rgba(0,0,0,.6); }
-.wa2-hero img{ width:100%; height:100%; object-fit:cover; object-position:50% 24%; display:block; }
-.wa2-hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(10,8,6,.88) 100%); }
-.wa2-hero-info{ position:absolute; z-index:1; left:18px; right:18px; bottom:16px; color:#fff; }
-.wa2-hero-info strong{ display:block; font-family:'Manrope',sans-serif; font-weight:800; font-size:26px; letter-spacing:-.03em; line-height:1.1; }
-.wa2-hero-info span{ font-size:14px; color:#E5E5EA; }
-.wa2-online{ display:inline-flex; margin-bottom:8px; }
-.wa2-online i{ width:12px; height:12px; border-radius:50%; background:#F59E0B; box-shadow:0 0 0 3px rgba(255,255,255,.25); }
-.is-online .wa2-online i{ background:#22C55E; animation:pulseGreen 1.8s infinite; }
-@media (max-width:560px){ .wa2-hero{ height:230px; } }
-
-/* perguntas frequentes → cartão da Lara */
+/* perguntas frequentes → cartão do Thiago */
 .consult-card{ margin-top:6px; max-width:420px; border-radius:24px; overflow:hidden; background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow-lg); }
-.cc-photo{ position:relative; height:260px; background:#1A120C; }
-.cc-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; transition:transform 1s var(--ease); }
-.consult-card:hover .cc-photo img{ transform:scale(1.04); }
-.cc-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(10,8,6,.55) 100%); }
+.cc-topo{ position:relative; height:164px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; overflow:hidden; background:radial-gradient(circle at 50% 38%, #FFA55E 0 66px, transparent 67px), #F56600; }
+.cc-topo > svg{ flex:none; width:72px; height:72px; padding:14px; border-radius:50%; background:#25D366; color:#fff; }
+.cc-topo .cc-tag{ position:static; }
 .cc-tag{ position:absolute; z-index:1; left:14px; bottom:14px; display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:999px; background:rgba(12,12,14,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.16); color:#fff; font-size:12.5px; font-weight:700; }
 .cc-tag i{ width:8px; height:8px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 3px rgba(34,197,94,.25); }
 .cc-body{ padding:20px 22px 18px; }
@@ -877,8 +866,8 @@ footer{ position:relative; overflow:hidden; background:var(--dark-0); border-top
 .cc-link{ display:block; width:100%; margin-top:12px; background:none; border:none; cursor:pointer; text-align:center; font-family:inherit; font-size:13px; font-weight:600; color:var(--muted); }
 .cc-link:hover{ color:var(--orange-deep); }
 .cc-link:hover .arr{ transform:translateX(3px); }
-@media (max-width:900px){ .consult-card{ max-width:none; display:grid; grid-template-columns:180px 1fr; } .cc-photo{ height:auto; min-height:220px; } }
-@media (max-width:520px){ .consult-card{ grid-template-columns:1fr; } .cc-photo{ height:240px; } }
+@media (max-width:900px){ .consult-card{ max-width:none; display:grid; grid-template-columns:180px 1fr; } .cc-topo{ height:auto; min-height:200px; } }
+@media (max-width:520px){ .consult-card{ grid-template-columns:1fr; } .cc-topo{ min-height:0; height:164px; } }
 
 /* selo "Verificada por Reclame AQUI" — cartão de confiança (selo oficial + texto) */
 .ra-seal{
@@ -1110,7 +1099,8 @@ a.shop-banner:hover .shop-banner-cta{ transform:translateY(-2px); box-shadow:ins
 .loja-how-card h3{ margin:0 0 8px; font-family:'Manrope',sans-serif; font-size:21px; font-weight:800; letter-spacing:-.02em; color:#fff; }
 .loja-how-card p{ margin:0; font-size:15px; line-height:1.55; color:var(--on-dark-2); }
 .loja-dayane{ margin-top:18px; display:flex; align-items:center; gap:18px; padding:16px 18px 16px 16px; border-radius:24px; background:linear-gradient(90deg, rgba(37,211,102,.10), rgba(255,255,255,.02) 60%); border:1px solid rgba(255,255,255,.09); }
-.loja-dayane img{ width:64px; height:64px; border-radius:50%; object-fit:cover; flex:none; box-shadow:0 0 0 3px var(--dark-0), 0 0 0 5px rgba(37,211,102,.6); }
+.loja-zap{ flex:none; display:grid; place-items:center; width:64px; height:64px; border-radius:50%; background:#25D366; color:#fff; }
+.loja-zap svg{ width:36px; height:36px; }
 .loja-dayane div{ flex:1; min-width:0; }
 .loja-dayane div strong{ display:block; font-family:'Manrope',sans-serif; font-size:18px; font-weight:800; color:#fff; }
 .loja-dayane div span{ font-size:14px; color:var(--on-dark-2); }

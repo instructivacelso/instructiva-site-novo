@@ -28,15 +28,12 @@
 }
 .exit-popup-close:hover{ background:rgba(17,17,20,.08); color:#141417; transform:rotate(90deg); }
 
-/* ---- lado escuro: retrato grande da Lara + "conversa" por cima ---- */
-.ep2-side{ position:relative; overflow:hidden; min-height:540px; color:#fff; display:flex; flex-direction:column; justify-content:flex-end; background:#140F0B; }
-.ep2-photo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 16%; }
+/* ---- lado laranja: símbolo do WhatsApp + "conversa" por cima ---- */
+.ep2-side{ position:relative; overflow:hidden; min-height:540px; color:#fff; display:flex; flex-direction:column; justify-content:flex-end; background:#F56600; }
+.ep2-zap{ position:absolute; z-index:1; left:50%; top:26%; transform:translate(-50%,-50%); display:grid; place-items:center; width:132px; height:132px; border-radius:50%; background:#25D366; color:#fff; box-shadow:0 0 0 14px rgba(255,255,255,.16), 0 0 0 30px rgba(255,255,255,.08); }
+.ep2-zap svg{ width:78px; height:78px; }
 .ep2-side::after{ content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(180deg, rgba(11,11,13,0) 30%, rgba(11,11,13,.55) 55%, rgba(11,11,13,.94) 100%), radial-gradient(400px 260px at 0% 100%, rgba(249,115,22,.28), transparent 70%); }
-@media (prefers-reduced-motion: no-preference){
-  .ep2-photo{ transform:scale(1.06); transition:transform 6s ease-out; }
-  .exit-popup-overlay.show .ep2-photo{ transform:scale(1); }
-}
 .ep2-side-content{ position:relative; z-index:1; padding:26px 26px 28px; display:flex; flex-direction:column; gap:14px; }
 .ep2-agent{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
 .ep2-agent strong{ font-family:'Manrope',sans-serif; font-weight:800; font-size:30px; letter-spacing:-.035em; line-height:1; }
@@ -163,7 +160,8 @@
   .exit-popup-overlay{ align-items:flex-end; padding:0; }
   .exit-popup.ep2{ grid-template-columns:1fr; max-width:none; border-radius:28px 28px 0 0; max-height:94vh; overflow-y:auto; transform:translateY(100%); opacity:1; }
   .ep2-side{ min-height:250px; }
-  .ep2-photo{ object-position:50% 20%; }
+  .ep2-zap{ top:62px; width:72px; height:72px; box-shadow:0 0 0 9px rgba(255,255,255,.16), 0 0 0 19px rgba(255,255,255,.08); }
+  .ep2-zap svg{ width:42px; height:42px; }
   .ep2-side-content{ padding:18px 18px 16px; gap:10px; }
   .ep2-agent strong{ font-size:24px; }
   .ep2-bubble.b2{ display:none; }

@@ -1,9 +1,12 @@
 /* Atendimento pelo WhatsApp: botão flutuante + janela "Como podemos te ajudar?".
    Fluxo: a pessoa escolhe o motivo.
-   - Quero adquirir um treinamento → vai direto pra Lara (comercial).
+   - Quero adquirir um treinamento → abre direto o WhatsApp do Thiago.
    - Problema de acesso → escolhe uma das atendentes do suporte.
-   Nas páginas de curso, a mensagem pra Lara já vai com o nome do curso. */
+   Nas páginas de curso, a mensagem pro Thiago já vai com o nome do curso.
+   Qualquer link com data-wa-thiago recebe o número e a mensagem daqui.
+   >>> MUDAR O WHATSAPP DE VENDAS: troque o número em VENDAS, logo abaixo. <<< */
 (function () {
+  var VENDAS = '5544998500211';
   var overlay = document.getElementById('waPopupOverlay');
   var toggle = document.getElementById('waToggle');
   if (!overlay || !toggle) return;
@@ -42,7 +45,7 @@
   }
 
   toggle.addEventListener('click', function () { open(); });
-  // qualquer botão com data-wa-open="compra" (ou "acesso") abre a janela direto nesse passo
+  // qualquer botão com data-wa-open="acesso" abre a janela direto nesse passo
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-wa-open]') : null;
     if (!t) return;
@@ -59,16 +62,16 @@
     if (e.key === 'Escape' && overlay.classList.contains('show')) close();
   });
 
-  // ---------------------------------------------------------------- comercial (Lara)
+  // ---------------------------------------------------------------- vendas (Thiago)
   var courseEl = document.querySelector('.course-infobar h2, .course-hero h1');
   var course = courseEl ? courseEl.textContent.trim() : '';
-  var buy = overlay.querySelector('[data-cta="compra"]');
-  if (buy) {
-    buy.href = wa(buy.getAttribute('data-phone'), course
-      ? 'Olá, Lara! Vim pelo site da Escola Instructiva e tenho interesse no curso "' + course + '". Pode me ajudar com a matrícula?'
-      : 'Olá, Lara! Vim pelo site da Escola Instructiva e quero adquirir um treinamento. Pode me ajudar a escolher e finalizar minha matrícula?');
-    buy.addEventListener('click', function () { setTimeout(close, 300); });
-  }
+  var vendas = wa(VENDAS, course
+    ? 'Olá, Thiago! Vim pelo site da Escola Instructiva e tenho interesse no curso "' + course + '". Pode me ajudar?'
+    : 'Olá, Thiago! Vim pelo site da Escola Instructiva e quero adquirir um treinamento. Pode me ajudar a escolher?');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-wa-thiago]'), function (a) {
+    a.href = vendas;
+    if (overlay.contains(a)) a.addEventListener('click', function () { setTimeout(close, 300); });
+  });
 
   // ---------------------------------------------------------------- suporte (escolhe a atendente)
   var picks = overlay.querySelectorAll('.wa2-pick');
