@@ -1,24 +1,21 @@
-ATUALIZAÇÃO DO SITE — SÓ O THIAGO NAS VENDAS + CAPA NOVA
+ATUALIZAÇÃO DO SITE — CAMPANHA DE VOLTA, COM O GABRIEL
 ============================================================
-Este pacote já traz junto a capa nova e a oferta em todas as páginas
-(instructiva-site-capa-nova). Pode subir só este.
 
 O QUE MUDOU
-- A Lara saiu do site inteiro (nome, foto e número). Todo botão de venda agora
-  cai no WhatsApp do Thiago: 44 99850-0211.
-- "Quero adquirir um treinamento" e "Quero me matricular" abrem o WhatsApp
-  direto. Antes passavam por mais uma tela com a foto da Lara.
-- No lugar das fotos ficou o símbolo do WhatsApp.
-- Letícia, Lilian e Vitória continuam só no suporte ao aluno (problema de acesso).
-- Depois que a oferta acabar, o site continua com o Thiago.
+- A oferta "TODOS os cursos por R$ 1.997" voltou: capa laranja, faixa no topo,
+  avisos nas páginas de curso e popup.
+- Vai até domingo, 03/01/2027, 23:59 (Brasília). Depois sai sozinha.
+- Vendas agora é com o Gabriel (nome, foto e WhatsApp 44 92006-7470) no site
+  inteiro. Quando a oferta acabar, o Gabriel continua.
+- Letícia, Lilian e Vitória continuam só no suporte ao aluno.
 
-ONDE MUDAR O WHATSAPP DE VENDAS
-- js/wa.js (VENDAS): janela do WhatsApp, "Falar com o Thiago" e "Quero me matricular"
-- js/oferta.js (whatsapp): oferta de R$ 1.997 (capa, faixa, aviso, popup)
-- js/popup.js (VENDAS): popup normal, se não houver número salvo no painel
-- loja.html: botão do fim da Loja
+MUDAR O PRAZO OU DESLIGAR A OFERTA: suba só o js/oferta.js
+- fim: '2027-01-03T23:59:59-03:00'
+- ativo: true  -> troque por false pra desligar antes
 
-PRAZO DA OFERTA: js/oferta.js -> fim: '2026-12-23T23:59:59-03:00'
+ONDE FICA O WHATSAPP DE VENDAS
+- js/oferta.js (whatsapp), js/wa.js (VENDAS), js/popup.js (VENDAS) e
+  loja.html (botão do fim da Loja)
 
 DEPOIS QUE A OFERTA ACABAR
 - A imagem e o texto do link compartilhado (og:title, og:description, og:image
@@ -29,4 +26,4 @@ COMO SUBIR NO GITHUB (pelo site)
 2. No repositório (logado como instructivacelso): "Add file" > "Upload files".
 3. Arraste as pastas assets, css, cursos e js e os arquivos index.html,
    loja.html, cursos.html e server.js, tudo de uma vez.
-4. Em "Commit changes", escreva "Só o Thiago nas vendas" e confirme.
+4. Em "Commit changes", escreva "Campanha com o Gabriel" e confirme.

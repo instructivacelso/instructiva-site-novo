@@ -849,14 +849,15 @@ a.wa2-option{ text-decoration:none; }
 .bg-black .guarantee-banner p{ color:var(--on-dark-2); }
 
 /* ----------------------------------------------------------------- 20
-   CARTÃO "FALE COM O THIAGO" + SELO RECLAME AQUI
+   CARTÃO "FALE COM O GABRIEL" + SELO RECLAME AQUI
    ----------------------------------------------------------------- */
 /* janela de atendimento → passo "Quero adquirir" */
-/* perguntas frequentes → cartão do Thiago */
+/* perguntas frequentes → cartão do Gabriel */
 .consult-card{ margin-top:6px; max-width:420px; border-radius:24px; overflow:hidden; background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow-lg); }
-.cc-topo{ position:relative; height:164px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; overflow:hidden; background:radial-gradient(circle at 50% 38%, #FFA55E 0 66px, transparent 67px), #F56600; }
-.cc-topo > svg{ flex:none; width:72px; height:72px; padding:14px; border-radius:50%; background:#25D366; color:#fff; }
-.cc-topo .cc-tag{ position:static; }
+.cc-photo{ position:relative; height:260px; background:#1A120C; }
+.cc-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 6%; display:block; transition:transform 1s var(--ease); }
+.consult-card:hover .cc-photo img{ transform:scale(1.04); }
+.cc-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(10,8,6,.55) 100%); }
 .cc-tag{ position:absolute; z-index:1; left:14px; bottom:14px; display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:999px; background:rgba(12,12,14,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.16); color:#fff; font-size:12.5px; font-weight:700; }
 .cc-tag i{ width:8px; height:8px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 3px rgba(34,197,94,.25); }
 .cc-body{ padding:20px 22px 18px; }
@@ -866,8 +867,8 @@ a.wa2-option{ text-decoration:none; }
 .cc-link{ display:block; width:100%; margin-top:12px; background:none; border:none; cursor:pointer; text-align:center; font-family:inherit; font-size:13px; font-weight:600; color:var(--muted); }
 .cc-link:hover{ color:var(--orange-deep); }
 .cc-link:hover .arr{ transform:translateX(3px); }
-@media (max-width:900px){ .consult-card{ max-width:none; display:grid; grid-template-columns:180px 1fr; } .cc-topo{ height:auto; min-height:200px; } }
-@media (max-width:520px){ .consult-card{ grid-template-columns:1fr; } .cc-topo{ min-height:0; height:164px; } }
+@media (max-width:900px){ .consult-card{ max-width:none; display:grid; grid-template-columns:180px 1fr; } .cc-photo{ height:auto; min-height:220px; } }
+@media (max-width:520px){ .consult-card{ grid-template-columns:1fr; } .cc-photo{ height:240px; } }
 
 /* selo "Verificada por Reclame AQUI" — cartão de confiança (selo oficial + texto) */
 .ra-seal{
@@ -1099,8 +1100,7 @@ a.shop-banner:hover .shop-banner-cta{ transform:translateY(-2px); box-shadow:ins
 .loja-how-card h3{ margin:0 0 8px; font-family:'Manrope',sans-serif; font-size:21px; font-weight:800; letter-spacing:-.02em; color:#fff; }
 .loja-how-card p{ margin:0; font-size:15px; line-height:1.55; color:var(--on-dark-2); }
 .loja-dayane{ margin-top:18px; display:flex; align-items:center; gap:18px; padding:16px 18px 16px 16px; border-radius:24px; background:linear-gradient(90deg, rgba(37,211,102,.10), rgba(255,255,255,.02) 60%); border:1px solid rgba(255,255,255,.09); }
-.loja-zap{ flex:none; display:grid; place-items:center; width:64px; height:64px; border-radius:50%; background:#25D366; color:#fff; }
-.loja-zap svg{ width:36px; height:36px; }
+.loja-dayane img{ width:64px; height:64px; border-radius:50%; object-fit:cover; object-position:50% 20%; flex:none; box-shadow:0 0 0 3px var(--dark-0), 0 0 0 5px rgba(37,211,102,.6); }
 .loja-dayane div{ flex:1; min-width:0; }
 .loja-dayane div strong{ display:block; font-family:'Manrope',sans-serif; font-size:18px; font-weight:800; color:#fff; }
 .loja-dayane div span{ font-size:14px; color:var(--on-dark-2); }
@@ -1661,6 +1661,7 @@ html.bf .combo-wa-sm.bf-hide{ display:none !important; }
   .combo-ancora strong{ margin-bottom:6px; font-size:14px; }
   .combo-wa{ --anel:8px; gap:14px; padding:15px 12px; }
   .combo-wa strong{ font-size:23px; }
+  .combo-wa small{ font-size:14px; white-space:nowrap; }
   .combo-wa svg{ width:38px; height:38px; }
   .combo-perg a{ padding:8px 13px; }
   .combo-inclui{ gap:5px 16px; font-size:14.5px; }

@@ -10,14 +10,15 @@
    ======================================================================= */
 var INSTRUCTIVA_OFERTA = {
   ativo: true,
-  fim: '2026-12-23T23:59:59-03:00',
+  fim: '2027-01-03T23:59:59-03:00',
   preco: 1997,
-  whatsapp: '5544998500211',
-  mensagem: 'Olá, Thiago! Vim pelo site e quero todos os cursos da Instructiva por R$ 1.997.'
+  whatsapp: '5544920067470',
+  mensagem: 'Olá, Gabriel! Vim pelo site e quero todos os cursos da Instructiva por R$ 1.997.'
 };
 
 (function () {
   var O = window.INSTRUCTIVA_OFERTA;
+  var FOTO = new URL('../assets/img/team/gabriel.jpg', document.currentScript.src).href;
   var FIM = Date.parse(O.fim);
   if (!O.ativo || !(FIM > Date.now())) { O.ativo = false; return; }
   document.documentElement.classList.add('oferta');
@@ -59,9 +60,9 @@ var INSTRUCTIVA_OFERTA = {
     // faixa laranja grudada no topo (menos na home, que já tem a capa)
     var topo = document.querySelector('header');
     if (topo && topo.querySelector('nav') && !naHome && !/promo-/.test(location.pathname)) {
-      topo.appendChild(link('of-faixa', 'Olá, Thiago! ' + dequem + ' a oferta de todos os cursos por R$ 1.997. Como funciona?',
+      topo.appendChild(link('of-faixa', 'Olá, Gabriel! ' + dequem + ' a oferta de todos os cursos por R$ 1.997. Como funciona?',
         '<span class="of-faixa-txt"><b>TODOS os cursos por R$ 1.997</b><i>Acaba em <span data-of-curto></span></i></span>' +
-        '<span class="of-faixa-btn">' + ZAP + '<span>Falar com o Thiago</span></span>'));
+        '<span class="of-faixa-btn">' + ZAP + '<span>Falar com o Gabriel</span></span>'));
       document.documentElement.classList.add('com-faixa');
     }
 
@@ -76,9 +77,9 @@ var INSTRUCTIVA_OFERTA = {
         : dif <= 400 ? 'Por mais ' + reais(dif) + ', leve TODOS os cursos'
         : 'Leve TODOS os cursos por ' + reais(O.preco);
       botao.insertAdjacentElement('afterend', link('of-leve',
-        'Olá, Thiago! Eu estava vendo o curso "' + curso + '" no site e vi que dá pra levar todos por R$ 1.997. Como funciona?',
+        'Olá, Gabriel! Eu estava vendo o curso "' + curso + '" no site e vi que dá pra levar todos por R$ 1.997. Como funciona?',
         '<b>' + frase + '</b><span>Só este: ' + reais(so) + '. Todos juntos: ' + reais(O.preco) + '.</span>' +
-        '<em>' + ZAP + 'Falar com o Thiago</em><small>Acaba em <span data-of-curto></span></small>'));
+        '<em>' + ZAP + 'Falar com o Gabriel</em><small>Acaba em <span data-of-curto></span></small>'));
       // no celular, a bolinha do WhatsApp sai da frente enquanto o aviso está na tela
       if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
         document.body.classList.toggle('vendo-leve', en[en.length - 1].isIntersecting);
@@ -89,8 +90,8 @@ var INSTRUCTIVA_OFERTA = {
     var passo = document.querySelector('.wa2-step[data-step="motivo"]');
     if (passo) {
       cada('.wa2-step[data-step="motivo"] .is-primary', function (b) { b.classList.remove('is-primary'); });
-      var op = link('wa2-option is-primary of-opcao', 'Olá, Thiago! ' + dequem + ' a oferta de todos os cursos por R$ 1.997. Como funciona?',
-        '<span class="of-opcao-ico">' + ZAP + '</span><span class="wa2-txt"><strong>TODOS os cursos por R$\u00a01.997</strong><small>Fale com o Thiago. Acaba em <span data-of-curto></span></small></span><span class="wa2-arrow" aria-hidden="true">→</span>');
+      var op = link('wa2-option is-primary of-opcao', 'Olá, Gabriel! ' + dequem + ' a oferta de todos os cursos por R$ 1.997. Como funciona?',
+        '<span class="wa2-face"><img src="' + FOTO + '" alt="" width="48" height="48"><i></i></span><span class="wa2-txt"><strong>TODOS os cursos por R$\u00a01.997</strong><small>Fale com o Gabriel. Acaba em <span data-of-curto></span></small></span><span class="wa2-arrow" aria-hidden="true">→</span>');
       op.addEventListener('click', function () { var x = document.getElementById('waPopupClose'); if (x) setTimeout(function () { x.click(); }, 300); });
       passo.insertBefore(op, passo.firstChild);
     }

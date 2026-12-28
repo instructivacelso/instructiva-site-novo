@@ -1,12 +1,12 @@
 /* Atendimento pelo WhatsApp: botão flutuante + janela "Como podemos te ajudar?".
    Fluxo: a pessoa escolhe o motivo.
-   - Quero adquirir um treinamento → abre direto o WhatsApp do Thiago.
+   - Quero adquirir um treinamento → abre direto o WhatsApp do Gabriel.
    - Problema de acesso → escolhe uma das atendentes do suporte.
-   Nas páginas de curso, a mensagem pro Thiago já vai com o nome do curso.
-   Qualquer link com data-wa-thiago recebe o número e a mensagem daqui.
+   Nas páginas de curso, a mensagem pro Gabriel já vai com o nome do curso.
+   Qualquer link com data-wa-vendas recebe o número e a mensagem daqui.
    >>> MUDAR O WHATSAPP DE VENDAS: troque o número em VENDAS, logo abaixo. <<< */
 (function () {
-  var VENDAS = '5544998500211';
+  var VENDAS = '5544920067470';
   var overlay = document.getElementById('waPopupOverlay');
   var toggle = document.getElementById('waToggle');
   if (!overlay || !toggle) return;
@@ -62,13 +62,13 @@
     if (e.key === 'Escape' && overlay.classList.contains('show')) close();
   });
 
-  // ---------------------------------------------------------------- vendas (Thiago)
+  // ---------------------------------------------------------------- vendas (Gabriel)
   var courseEl = document.querySelector('.course-infobar h2, .course-hero h1');
   var course = courseEl ? courseEl.textContent.trim() : '';
   var vendas = wa(VENDAS, course
-    ? 'Olá, Thiago! Vim pelo site da Escola Instructiva e tenho interesse no curso "' + course + '". Pode me ajudar?'
-    : 'Olá, Thiago! Vim pelo site da Escola Instructiva e quero adquirir um treinamento. Pode me ajudar a escolher?');
-  Array.prototype.forEach.call(document.querySelectorAll('[data-wa-thiago]'), function (a) {
+    ? 'Olá, Gabriel! Vim pelo site da Escola Instructiva e tenho interesse no curso "' + course + '". Pode me ajudar?'
+    : 'Olá, Gabriel! Vim pelo site da Escola Instructiva e quero adquirir um treinamento. Pode me ajudar a escolher?');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-wa-vendas]'), function (a) {
     a.href = vendas;
     if (overlay.contains(a)) a.addEventListener('click', function () { setTimeout(close, 300); });
   });

@@ -16,8 +16,8 @@
   var armed = false;
   var shown = false;
   var POPUP_CFG = null;
-  var VENDAS = '5544998500211';                                     // WhatsApp do Thiago
-  var NUMEROS_ANTIGOS = ['5544997571962', '5544920066945'];
+  var VENDAS = '5544920067470';                                     // WhatsApp do Gabriel
+  var NUMEROS_ANTIGOS = ['5544997571962', '5544920066945', '5544998500211'];
 
   // caminho das imagens funciona tanto na raiz quanto em /cursos/
   var SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';
@@ -61,7 +61,7 @@
     badge: 'Black Friday Instructiva · Lista VIP',
     title: 'Receba as ofertas da Black Friday antes de todo mundo.',
     highlight: 'Black Friday',
-    sub: 'Deixe seu WhatsApp e o Thiago te manda as ofertas em primeira mão, com o curso certo pro seu nível.',
+    sub: 'Deixe seu WhatsApp e o Gabriel te manda as ofertas em primeira mão, com o curso certo pro seu nível.',
     ctaText: 'Quero entrar na lista VIP',
     b1: 'Oi! A Black Friday da Instructiva tá no ar 🖤',
     b2: 'Me deixa seu WhatsApp que eu te mando as ofertas primeiro.'
@@ -97,7 +97,7 @@
           '<h3 id="exitPopupTitle">Leve TODOS os cursos por <strong><small>R$</small>1.997</strong></h3>' +
           '<p class="of-desconto">Mais de 90% de desconto</p>' +
           '<div class="of-relogio" role="timer" aria-label="Tempo até o fim da oferta"><em>Encerra em</em><span><b data-of="d">4</b><i data-of-dias>dias</i></span><span><b data-of="h">00</b><i>horas</i></span><span><b data-of="m">00</b><i>min</i></span><span><b data-of="s">00</b><i>seg</i></span></div>' +
-          '<a class="of-wa" data-oferta-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.373 3 4 8.373 4 15.004c0 2.647.86 5.096 2.318 7.077L4.6 28.4l6.5-1.677a11.93 11.93 0 0 0 4.9 1.043h.004c6.63 0 12.004-5.373 12.004-12.004C28.008 8.373 22.635 3 16.004 3Zm7.03 17.06c-.297.833-1.47 1.526-2.404 1.727-.639.136-1.473.245-4.28-.92-3.59-1.49-5.9-5.14-6.08-5.38-.176-.24-1.454-1.938-1.454-3.696 0-1.757.918-2.62 1.245-2.98.297-.325.647-.407.863-.407.216 0 .432.002.62.011.216.01.482-.082.754.575.297.72.008 2.06.008 2.06s-.44.505-.19 1.166c.43 1.14 1.87 2.5 2.05 2.68.18.18 1.6 1.62 2.79 2.06.66.244 1.09.207 1.33-.05.24-.257.68-.83.87-1.08.19-.25.38-.207.63-.13.25.08 1.58.76 1.86.93.28.17.46.256.53.396.07.14.07.81-.227 1.643Z"/></svg><span><b>Falar com o Thiago</b><small>Tire sua dúvida antes de decidir</small></span></a>' +
+          '<a class="of-wa" data-oferta-wa href="#" target="_blank" rel="noopener"><i class="of-rosto"><img src="' + asset('assets/img/team/gabriel.jpg') + '" alt="" width="60" height="60"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.373 3 4 8.373 4 15.004c0 2.647.86 5.096 2.318 7.077L4.6 28.4l6.5-1.677a11.93 11.93 0 0 0 4.9 1.043h.004c6.63 0 12.004-5.373 12.004-12.004C28.008 8.373 22.635 3 16.004 3Zm7.03 17.06c-.297.833-1.47 1.526-2.404 1.727-.639.136-1.473.245-4.28-.92-3.59-1.49-5.9-5.14-6.08-5.38-.176-.24-1.454-1.938-1.454-3.696 0-1.757.918-2.62 1.245-2.98.297-.325.647-.407.863-.407.216 0 .432.002.62.011.216.01.482-.082.754.575.297.72.008 2.06.008 2.06s-.44.505-.19 1.166c.43 1.14 1.87 2.5 2.05 2.68.18.18 1.6 1.62 2.79 2.06.66.244 1.09.207 1.33-.05.24-.257.68-.83.87-1.08.19-.25.38-.207.63-.13.25.08 1.58.76 1.86.93.28.17.46.256.53.396.07.14.07.81-.227 1.643Z"/></svg></i><span><b>Falar com o Gabriel</b><small>Tire sua dúvida antes de decidir</small></span></a>' +
           '<button type="button" class="of-nao">Agora não</button>' +
         '</div>' +
       '</div>';
@@ -126,11 +126,11 @@
       '<div class="exit-popup ep2" role="dialog" aria-modal="true" aria-labelledby="exitPopupTitle">' +
         '<button class="exit-popup-close" id="exitPopupClose" aria-label="Fechar">&times;</button>' +
         '<aside class="ep2-side" aria-hidden="true">' +
-          '<span class="ep2-zap">' + WA_ICON + '</span>' +
+          '<img class="ep2-photo" src="' + asset('assets/img/team/gabriel-retrato.jpg') + '" alt="" width="1000" height="1100">' +
           '<div class="ep2-side-content">' +
             '<div class="ep2-agent">' +
               '<span class="ep2-status"><i></i>' + (online ? 'Online agora' : 'Matrículas e cursos') + '</span>' +
-              '<strong>Thiago</strong>' +
+              '<strong>Gabriel</strong>' +
             '</div>' +
             '<div class="ep2-chat">' +
               '<div class="ep2-typing"><span></span><span></span><span></span></div>' +
@@ -280,7 +280,7 @@
           var msg = emBlackFriday()
             ? 'Olá! Me chamo ' + name + ' e vim pelo site da Escola Instructiva. Quero entrar na lista VIP da Black Friday.'
             : 'Olá! Me chamo ' + name + ' e vim pelo site da Escola Instructiva. Queria uma ajuda pra escolher o curso certo pra mim.';
-          // número do painel; se ainda estiver salvo lá o de quem já saiu do site, vai pro Thiago
+          // número do painel; se ainda estiver salvo lá o de quem já saiu do site, vai pro Gabriel
           var waNum = String((POPUP_CFG && POPUP_CFG.whatsapp) || '').replace(/\D+/g, '');
           if (!waNum || NUMEROS_ANTIGOS.indexOf(waNum) !== -1) waNum = VENDAS;
           waBtn.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg);
