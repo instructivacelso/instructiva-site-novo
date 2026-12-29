@@ -8,7 +8,7 @@
    Durante a Black Friday (js/black-friday.js ligado) vira o popup da
    "lista VIP da Black Friday", com textos e visual próprios.
    Enquanto a oferta de js/oferta.js estiver no prazo, vira o popup da oferta
-   "todos os cursos": sem formulário, o botão abre direto o WhatsApp.
+   "todos os cursos": sem formulário, o botão abre direto o pagamento.
    ======================================================================= */
 (function () {
   var STORAGE_KEY = 'instructiva_exit_popup_shown';
@@ -95,9 +95,11 @@
         '<div class="of-corpo">' +
           '<p class="of-antes">Só o de Inversores Solares custa R$&nbsp;2.497.</p>' +
           '<h3 id="exitPopupTitle">Leve TODOS os cursos por <strong><small>R$</small>1.997</strong></h3>' +
+          '<p class="of-parcela">à vista<span data-of-parcela></span></p>' +
           '<p class="of-desconto">Mais de 90% de desconto</p>' +
           '<div class="of-relogio" role="timer" aria-label="Tempo até o fim da oferta"><em>Encerra em</em><span><b data-of="d">4</b><i data-of-dias>dias</i></span><span><b data-of="h">00</b><i>horas</i></span><span><b data-of="m">00</b><i>min</i></span><span><b data-of="s">00</b><i>seg</i></span></div>' +
-          '<a class="of-wa" data-oferta-wa href="#" target="_blank" rel="noopener"><i class="of-rosto"><img src="' + asset('assets/img/team/gabriel.jpg') + '" alt="" width="60" height="60"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.373 3 4 8.373 4 15.004c0 2.647.86 5.096 2.318 7.077L4.6 28.4l6.5-1.677a11.93 11.93 0 0 0 4.9 1.043h.004c6.63 0 12.004-5.373 12.004-12.004C28.008 8.373 22.635 3 16.004 3Zm7.03 17.06c-.297.833-1.47 1.526-2.404 1.727-.639.136-1.473.245-4.28-.92-3.59-1.49-5.9-5.14-6.08-5.38-.176-.24-1.454-1.938-1.454-3.696 0-1.757.918-2.62 1.245-2.98.297-.325.647-.407.863-.407.216 0 .432.002.62.011.216.01.482-.082.754.575.297.72.008 2.06.008 2.06s-.44.505-.19 1.166c.43 1.14 1.87 2.5 2.05 2.68.18.18 1.6 1.62 2.79 2.06.66.244 1.09.207 1.33-.05.24-.257.68-.83.87-1.08.19-.25.38-.207.63-.13.25.08 1.58.76 1.86.93.28.17.46.256.53.396.07.14.07.81-.227 1.643Z"/></svg></i><span><b>Falar com o Gabriel</b><small>Tire sua dúvida antes de decidir</small></span></a>' +
+          '<a class="of-wa" data-oferta-comprar href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.6 11.6a1.6 1.6 0 0 0 1.6 1.2h7.9a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.2"/></svg><span><b>Comprar agora</b><small>Pagamento seguro pela Hotmart</small></span></a>' +
+          '<a class="of-duvida" data-oferta-wa href="#" target="_blank" rel="noopener"><img src="' + asset('assets/img/team/gabriel.jpg') + '" alt="" width="32" height="32"><span>Dúvida? <b>Fale com o Gabriel</b></span></a>' +
           '<button type="button" class="of-nao">Agora não</button>' +
         '</div>' +
       '</div>';
@@ -129,7 +131,7 @@
           '<img class="ep2-photo" src="' + asset('assets/img/team/gabriel-retrato.jpg') + '" alt="" width="1000" height="1100">' +
           '<div class="ep2-side-content">' +
             '<div class="ep2-agent">' +
-              '<span class="ep2-status"><i></i>' + (online ? 'Online agora' : 'Matrículas e cursos') + '</span>' +
+              '<span class="ep2-status"><i></i>' + (online ? 'Online agora' : 'Dúvidas e suporte') + '</span>' +
               '<strong>Gabriel</strong>' +
             '</div>' +
             '<div class="ep2-chat">' +
@@ -220,11 +222,12 @@
     overlay.addEventListener('click', function (e) { if (e.target === overlay) hidePopup(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('show')) hidePopup(); });
 
-    // popup da oferta: não tem formulário, é só fechar ou chamar no WhatsApp
+    // popup da oferta: não tem formulário, é só comprar, tirar dúvida ou fechar
     var nao = overlay.querySelector('.of-nao');
     if (nao) {
       nao.addEventListener('click', hidePopup);
       overlay.querySelector('.of-wa').addEventListener('click', hidePopup);
+      overlay.querySelector('.of-duvida').addEventListener('click', hidePopup);
       return;
     }
     var submitLabel = submitBtn.innerHTML;
@@ -367,9 +370,9 @@
       return; // nao arma timer nem exit-intent; e so pra teste
     }
 
-    // quem já clicou pra chamar no WhatsApp não precisa ver o popup na volta
+    // quem já clicou pra comprar ou chamar no WhatsApp não precisa ver o popup na volta
     document.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('a[href*="wa.me/"]')) { shown = true; markShown(); }
+      if (e.target.closest && e.target.closest('a[href*="wa.me/"], a[href*="pay.hotmart.com"], a[href*="instructiva.co/"]')) { shown = true; markShown(); }
     }, true);
 
     setTimeout(function () { armed = true; }, ARM_DELAY_MS);

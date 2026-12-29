@@ -1,12 +1,14 @@
 /* Atendimento pelo WhatsApp: botão flutuante + janela "Como podemos te ajudar?".
    Fluxo: a pessoa escolhe o motivo.
-   - Quero adquirir um treinamento → abre direto o WhatsApp do Gabriel.
+   - Quero comprar → vai pro curso e paga direto no site, sem vendedor.
+   - Tirar uma dúvida → abre direto o WhatsApp do Gabriel.
    - Problema de acesso → escolhe uma das atendentes do suporte.
    Nas páginas de curso, a mensagem pro Gabriel já vai com o nome do curso.
    Qualquer link com data-wa-vendas recebe o número e a mensagem daqui.
-   >>> MUDAR O WHATSAPP DE VENDAS: troque o número em VENDAS, logo abaixo. <<< */
+   data-wa-vendas="matricula" é o botão dos cursos que ainda não têm link de pagamento.
+   >>> MUDAR O WHATSAPP DE DÚVIDAS: troque o número em DUVIDAS, logo abaixo. <<< */
 (function () {
-  var VENDAS = '5544920067470';
+  var DUVIDAS = '5544920067470';
   var overlay = document.getElementById('waPopupOverlay');
   var toggle = document.getElementById('waToggle');
   if (!overlay || !toggle) return;
@@ -62,15 +64,22 @@
     if (e.key === 'Escape' && overlay.classList.contains('show')) close();
   });
 
-  // ---------------------------------------------------------------- vendas (Gabriel)
+  // ---------------------------------------------------------------- dúvidas (Gabriel)
   var courseEl = document.querySelector('.course-infobar h2, .course-hero h1');
   var course = courseEl ? courseEl.textContent.trim() : '';
-  var vendas = wa(VENDAS, course
-    ? 'Olá, Gabriel! Vim pelo site da Escola Instructiva e tenho interesse no curso "' + course + '". Pode me ajudar?'
-    : 'Olá, Gabriel! Vim pelo site da Escola Instructiva e quero adquirir um treinamento. Pode me ajudar a escolher?');
+  var duvida = wa(DUVIDAS, course
+    ? 'Olá, Gabriel! Vim pelo site da Escola Instructiva e tenho uma dúvida sobre o curso "' + course + '".'
+    : 'Olá, Gabriel! Vim pelo site da Escola Instructiva e tenho uma dúvida.');
+  var matricula = wa(DUVIDAS, 'Olá, Gabriel! Vim pelo site da Escola Instructiva e quero o curso "' + course + '". Pode me mandar o link de pagamento?');
   Array.prototype.forEach.call(document.querySelectorAll('[data-wa-vendas]'), function (a) {
-    a.href = vendas;
-    if (overlay.contains(a)) a.addEventListener('click', function () { setTimeout(close, 300); });
+    a.href = a.getAttribute('data-wa-vendas') === 'matricula' ? matricula : duvida;
+  });
+  // links da janela: fecha ao clicar (se o destino é nesta página, fecha na hora pra rolar até ele)
+  overlay.addEventListener('click', function (e) {
+    var a = e.target.closest('a.wa2-option');
+    if (!a) return;
+    if (a.hash && a.pathname === location.pathname && a.host === location.host) { var alvo = document.querySelector(a.hash); if (alvo) { e.preventDefault(); close(); alvo.scrollIntoView({ block: 'center' }); } }
+    else setTimeout(close, 300);
   });
 
   // ---------------------------------------------------------------- suporte (escolhe a atendente)

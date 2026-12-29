@@ -1,20 +1,26 @@
-ATUALIZAÇÃO DO SITE — CAMPANHA DE VOLTA, COM O GABRIEL
+ATUALIZAÇÃO DO SITE: COMPRA DIRETA, SEM VENDEDOR
 ============================================================
 
 O QUE MUDOU
-- A oferta "TODOS os cursos por R$ 1.997" voltou: capa laranja, faixa no topo,
-  avisos nas páginas de curso e popup.
-- Vai até domingo, 03/01/2027, 23:59 (Brasília). Depois sai sozinha.
-- Vendas agora é com o Gabriel (nome, foto e WhatsApp 44 92006-7470) no site
-  inteiro. Quando a oferta acabar, o Gabriel continua.
-- Letícia, Lilian e Vitória continuam só no suporte ao aluno.
+- Os botões da oferta "TODOS os cursos" agora abrem direto o pagamento na
+  Hotmart: capa, faixa do topo, popup, páginas de curso, barra de baixo e
+  janela do WhatsApp.
+- Preço: R$ 1.997 à vista ou 12x de R$ 199,67 no cartão (igual à Hotmart).
+- O Gabriel ficou só pra dúvida e suporte, num link menor.
+- A oferta vai até domingo, 03/01/2027, 23:59 (Brasília). Depois sai sozinha.
 
-MUDAR O PRAZO OU DESLIGAR A OFERTA: suba só o js/oferta.js
-- fim: '2027-01-03T23:59:59-03:00'
+MUDAR A OFERTA: suba só o js/oferta.js
+- checkout: link de pagamento
+- parcela: valor de cada parcela no 12x
+- fim: prazo
 - ativo: true  -> troque por false pra desligar antes
 
-ONDE FICA O WHATSAPP DE VENDAS
-- js/oferta.js (whatsapp), js/wa.js (VENDAS), js/popup.js (VENDAS) e
+CURSOS SEM LINK DE PAGAMENTO
+- 16 páginas antigas de curso não têm link próprio da Hotmart. Nelas, o botão
+  do curso avulso ainda abre o WhatsApp do Gabriel.
+
+ONDE FICA O WHATSAPP DE DÚVIDAS
+- js/oferta.js (whatsapp), js/wa.js (DUVIDAS), js/popup.js (VENDAS) e
   loja.html (botão do fim da Loja)
 
 DEPOIS QUE A OFERTA ACABAR
@@ -26,4 +32,4 @@ COMO SUBIR NO GITHUB (pelo site)
 2. No repositório (logado como instructivacelso): "Add file" > "Upload files".
 3. Arraste as pastas assets, css, cursos e js e os arquivos index.html,
    loja.html, cursos.html e server.js, tudo de uma vez.
-4. Em "Commit changes", escreva "Campanha com o Gabriel" e confirme.
+4. Em "Commit changes", escreva "Compra direta" e confirme.
