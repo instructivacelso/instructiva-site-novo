@@ -6,7 +6,7 @@
    Todo botão de compra vai direto pro pagamento ("checkout"). O WhatsApp é só pra dúvida.
    >>> MUDAR O PRAZO: troque "fim" (horário de Brasília). <<<
    >>> MUDAR O LINK DE PAGAMENTO: troque "checkout". <<<
-   >>> MUDAR A PARCELA: troque "parcela" (valor de cada uma no 12x, com ponto: 199.67). 0 = não mostra. <<<
+   >>> MUDAR A PARCELA: troque "parcela" (valor de cada uma no 12x, com ponto: 208.97). 0 = não mostra. <<<
    >>> MUDAR O WHATSAPP DE DÚVIDAS: troque "whatsapp" (55 + DDD + número, sem espaço). <<<
    >>> DESLIGAR ANTES: troque ativo: true por ativo: false. <<<
    Suba só este arquivo. Quando o prazo acaba, tudo volta sozinho pro normal.
@@ -15,8 +15,8 @@ var INSTRUCTIVA_OFERTA = {
   ativo: true,
   fim: '2027-01-03T23:59:59-03:00',
   preco: 1997,
-  parcela: 199.67,
-  checkout: 'https://pay.hotmart.com/B108026325F?off=wcdx8ndk&sck=SITE',
+  parcela: 208.97,
+  checkout: 'https://pay.hotmart.com/B108026325F?off=5flmslit&sck=SITE',
   whatsapp: '5544920067470',
   mensagem: 'Olá, Gabriel! Vi no site a oferta de todos os cursos por R$ 1.997 e tenho uma dúvida.'
 };
